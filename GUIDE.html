@@ -123,6 +123,29 @@
       text-decoration: underline;
     }
 
+    .step-card a, header.hero a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .step-card a:hover, header.hero a:hover {
+      text-decoration: underline;
+    }
+
+    .repo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      direction: ltr;
+    }
+
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -305,6 +328,9 @@
         این راهنما تمام مراحل راه‌اندازی اسکریپت استخراج کانفیگ‌های <strong>V2Ray</strong> و <strong>Sing-box</strong> روی
         <strong>GitHub Actions (ریپازیتوری Public)</strong> و اتصال آن به <strong>اپلیکیشن Flutter (اندروید و ویندوز)</strong> را از صفر تا اجرای کامل توضیح می‌دهد.
       </p>
+      <a class="repo-pill" href="https://github.com/matinm4/new_forwarder_config" target="_blank" rel="noopener">
+        GitHub: matinm4/new_forwarder_config (Public)
+      </a>
       <div class="progress-bar-wrap">
         <div class="progress-header">
           <span>پیشرفت راه‌اندازی شما</span>
@@ -321,7 +347,7 @@
       <ol>
         <li><a href="#step-1">ساخت اپلیکیشن تلگرام و دریافت API ID / API Hash</a></li>
         <li><a href="#step-2">تولید Session String روی سیستم خودتان</a></li>
-        <li><a href="#step-3">ساخت ریپازیتوری Public در گیت‌هاب و پوش کردن کدها</a></li>
+        <li><a href="#step-3">وضعیت ریپازیتوری Public در گیت‌هاب (آماده)</a></li>
         <li><a href="#step-4">ثبت Secrets و بررسی دسترسی‌های GitHub Actions</a></li>
         <li><a href="#step-5">ساخت توکن PAT برای اپلیکیشن فلاتر</a></li>
         <li><a href="#step-6">پیکربندی کانال‌های مبدا، مقصد و زمان‌بندی</a></li>
@@ -386,25 +412,24 @@ python backend/generate_session.py</pre>
       <div class="step-title">
         <div class="step-badge-wrap">
           <span class="step-num">۳</span>
-          <h2>ساخت ریپازیتوری Public در گیت‌هاب و آپلود پروژه</h2>
+          <h2>وضعیت ریپازیتوری Public در گیت‌هاب (آماده و پوش‌شده)</h2>
         </div>
         <label class="check-label">
-          <input type="checkbox" data-step="3" />
+          <input type="checkbox" data-step="3" checked />
           انجام شد
         </label>
       </div>
-      <ol>
-        <li>در گیت‌هاب یک ریپازیتوری جدید با وضعیت <strong>Public</strong> بسازید (مثلاً با نام <code class="inline">new_forwarder_config</code>) و بدون ساخت README اولیه آن را ایجاد کنید.</li>
-        <li>در پوشه پروژه دستورات زیر را اجرا کنید (آدرس ریپازیتوری خودتان را جایگزین کنید):</li>
-      </ol>
+      <div class="alert alert-ok">
+        <strong>انجام‌شده:</strong> مخزن پابلیک شما با موفقیت ساخته شده و تمام فایل‌های پروژه روی شاخه <code class="inline">main</code> قرار گرفته‌اند:
+        <br />
+        <a href="https://github.com/matinm4/new_forwarder_config" target="_blank" rel="noopener">https://github.com/matinm4/new_forwarder_config</a>
+      </div>
+      <p>اگر در آینده تغییری روی کدهای سیستم خودتان دادید، با دستورات زیر می‌توانید به همین مخزن ارسال کنید:</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">کپی</button>
-        <pre>git init
-git branch -M main
-git add .
-git commit -m "Initial commit: Telegram V2Ray & Sing-box forwarder"
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main</pre>
+        <pre>git add .
+git commit -m "update project"
+git push origin main</pre>
       </div>
     </section>
 
@@ -420,7 +445,11 @@ git push -u origin main</pre>
           انجام شد
         </label>
       </div>
-      <p>در صفحه ریپازیتوری خود در گیت‌هاب به مسیر <code class="inline">Settings → Secrets and variables → Actions</code> بروید و روی <strong>New repository secret</strong> کلیک کنید و دقیقاً این سه نام را بسازید:</p>
+      <p>وارد صفحه تنظیمات سکرت‌های مخزن خود شوید:
+        <br />
+        <a href="https://github.com/matinm4/new_forwarder_config/settings/secrets/actions" target="_blank" rel="noopener">Settings → Secrets and variables → Actions</a>
+      </p>
+      <p>روی <strong>New repository secret</strong> کلیک کنید و دقیقاً این سه نام را بسازید:</p>
       <table>
         <thead>
           <tr>
@@ -443,7 +472,7 @@ git push -u origin main</pre>
           </tr>
         </tbody>
       </table>
-      <p>سپس به مسیر <code class="inline">Settings → Actions → General</code> بروید و در بخش <strong>Workflow permissions</strong> مطمئن شوید گزینه <strong>Read and write permissions</strong> انتخاب و ذخیره شده است (تا اکشن بتواند <code class="inline">data/state.json</code> و <code class="inline">data/stats.json</code> را آپدیت و پوش کند).</p>
+      <p>سپس وارد صفحه <a href="https://github.com/matinm4/new_forwarder_config/settings/actions" target="_blank" rel="noopener">Settings → Actions → General</a> شوید و در بخش <strong>Workflow permissions</strong> مطمئن شوید گزینه <strong>Read and write permissions</strong> انتخاب و ذخیره شده است (تا اکشن بتواند <code class="inline">data/state.json</code> و <code class="inline">data/stats.json</code> را آپدیت و پوش کند).</p>
     </section>
 
     <!-- STEP 5 -->
@@ -458,11 +487,11 @@ git push -u origin main</pre>
           انجام شد
         </label>
       </div>
-      <p>اپلیکیشن فلاتر برای ویرایش کانال‌ها/تنظیمات و اجرای دستی اکشن به GitHub API متصل می‌شود. برای امنیت بیشتر، یک <strong>Fine-grained Personal Access Token</strong> محدود به همین یک ریپازیتوری بسازید:</p>
+      <p>اپلیکیشن فلاتر برای ویرایش کانال‌ها/تنظیمات و اجرای دستی اکشن به GitHub API متصل می‌شود. برای امنیت بیشتر، یک <strong>Fine-grained Personal Access Token</strong> محدود به مخزن <code class="inline">matinm4/new_forwarder_config</code> بسازید:</p>
       <ol>
-        <li>در گیت‌هاب روی پروفایل خود بزنید و به <code class="inline">Settings → Developer settings → Personal access tokens → Fine-grained tokens</code> بروید.</li>
-        <li>روی <strong>Generate new token</strong> کلیک کنید.</li>
-        <li>در بخش <strong>Repository access</strong> گزینه <strong>Only select repositories</strong> را بزنید و ریپازیتوری خود را انتخاب کنید.</li>
+        <li>صفحه ساخت توکن را باز کنید: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create Fine-grained Personal Access Token</a></li>
+        <li>یک نام دلخواه و مدت اعتبار برای توکن انتخاب کنید (مطمئن شوید <strong>Resource owner</strong> روی <code class="inline">matinm4</code> باشد).</li>
+        <li>در بخش <strong>Repository access</strong> گزینه <strong>Only select repositories</strong> را بزنید و مخزن <code class="inline">new_forwarder_config</code> را انتخاب کنید.</li>
         <li>در بخش <strong>Permissions → Repository permissions</strong> این دو دسترسی را تنظیم کنید:
           <ul>
             <li><strong>Contents</strong>: <code class="inline">Read and write</code> (برای خواندن آمار و ویرایش فایل‌های کانفیگ JSON)</li>
@@ -570,12 +599,18 @@ flutter build windows --release</pre>
       </div>
       <ol>
         <li>اپلیکیشن را باز کنید و به تب <strong>اتصال گیت‌هاب</strong> بروید.</li>
-        <li>نام کاربری گیت‌هاب (<code class="inline">Owner</code>)، نام ریپازیتوری (<code class="inline">Repository</code>)، شاخه (<code class="inline">main</code>) و توکن <strong>PAT</strong> مرحله ۵ را وارد کنید.</li>
-        <li>روی <strong>تست اتصال</strong> بزنید؛ باید نام مخزن با وضعیت <code class="inline">Public</code> نمایش داده شود. سپس <strong>ذخیره و بارگذاری اطلاعات</strong> را بزنید.</li>
+        <li>مقادیر زیر را به همراه توکن <strong>PAT</strong> مرحله ۵ وارد کنید:
+          <ul>
+            <li><strong>Owner:</strong> <code class="inline">matinm4</code></li>
+            <li><strong>Repository:</strong> <code class="inline">new_forwarder_config</code></li>
+            <li><strong>Branch:</strong> <code class="inline">main</code></li>
+          </ul>
+        </li>
+        <li>روی <strong>تست اتصال</strong> بزنید؛ باید نام مخزن <code class="inline">matinm4/new_forwarder_config (Public)</code> نمایش داده شود. سپس <strong>ذخیره و بارگذاری اطلاعات</strong> را بزنید.</li>
         <li>در تب <strong>مبداها</strong> کانال‌های مبدا را اضافه و فعال کنید (نمونه غیرفعال اولیه را حذف یا ویرایش کنید).</li>
         <li>در تب <strong>مقصدها</strong> کانال مقصد خود را اضافه کنید و <strong>متن پایانی اختصاصی</strong> (آدرس کانال + شعار) را بنویسید.</li>
         <li>در تب <strong>تنظیمات</strong> مطمئن شوید بازه زمانی روی مقدار دلخواه (مثلاً هر ۳ ساعت) و کلید فعال بودن ربات روشن است، سپس ذخیره کنید.</li>
-        <li>به تب <strong>داشبورد</strong> برگردید و دکمه <strong>اجرای دستی الان</strong> را بزنید. پس از ۱ الی ۲ دقیقه روی دکمه <strong>بروزرسانی</strong> بزنید تا نتیجه اجرا، آمار و آخرین کانفیگ‌های ارسال‌شده را ببینید!</li>
+        <li>به تب <strong>داشبورد</strong> برگردید و دکمه <strong>اجرای دستی الان</strong> را بزنید. پس از ۱ الی ۲ دقیقه روی دکمه <strong>بروزرسانی</strong> بزنید تا نتیجه اجرا، آمار و آخرین کانفیگ‌های ارسال‌شده را ببینید! (لاگ‌های اجرای آنلاین را هم می‌توانید در <a href="https://github.com/matinm4/new_forwarder_config/actions" target="_blank" rel="noopener">تب Actions مخزن</a> مشاهده کنید.)</li>
       </ol>
       <div class="alert alert-warn">
         <strong>عیب‌یابی سریع:</strong>
@@ -607,10 +642,15 @@ flutter build windows --release</pre>
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        checkboxes.forEach((cb) => {
-          cb.checked = Boolean(saved[cb.dataset.step]);
-        });
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          checkboxes.forEach((cb) => {
+            if (Object.prototype.hasOwnProperty.call(saved, cb.dataset.step)) {
+              cb.checked = Boolean(saved[cb.dataset.step]);
+            }
+          });
+        }
       } catch (_) {}
       updateProgress();
     }
