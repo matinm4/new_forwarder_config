@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "interval_hours": 3,
+  "initial_fetch_limit": 20,
+  "max_messages_per_source_run": 100,
+  "max_posts_per_destination_run": 25,
+  "delay_between_messages_sec": 3.0,
+  "dedup_max_entries": 5000,
+  "tcp_check_enabled": false,
+  "tcp_check_timeout_sec": 2.5,
+  "extract_attachments": true,
+  "max_attachment_size_kb": 512,
+  "remove_telegram_from_remark": true,
+  "replace_empty_remark_with_dest": false
+}

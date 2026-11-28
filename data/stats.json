@@ -1,0 +1,18 @@
+{
+  "total_found": 0,
+  "total_forwarded": 0,
+  "total_duplicates_skipped": 0,
+  "total_invalid_or_offline_skipped": 0,
+  "last_run": {
+    "started_at": null,
+    "finished_at": null,
+    "status": "never_run",
+    "reason": null,
+    "found_count": 0,
+    "forwarded_count": 0,
+    "duplicates_skipped": 0,
+    "errors": []
+  },
+  "run_history": [],
+  "recent_configs": []
+}

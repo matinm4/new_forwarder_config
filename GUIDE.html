@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راهنمای گام‌به‌گام راه‌اندازی ربات فورواردر کانفیگ تلگرام</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --border: #334155;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: #f59e0b;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: #ef4444;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --ok-border: #22c55e;
+      --code-bg: #0b1220;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #1e293b 70%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+    }
+
+    header.hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    nav.toc ol {
+      margin: 0;
+      padding-right: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 20px;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    nav.toc a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-title h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .check-label input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      border-right: 4px solid;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 12px 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    code.inline {
+      direction: ltr;
+      unicode-bidi: embed;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.87em;
+      color: #5eead4;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    ul, ol {
+      padding-right: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>راهنمای گام‌به‌گام راه‌اندازی فورواردر کانفیگ تلگرام</h1>
+      <p>
+        این راهنما تمام مراحل راه‌اندازی اسکریپت استخراج کانفیگ‌های <strong>V2Ray</strong> و <strong>Sing-box</strong> روی
+        <strong>GitHub Actions (ریپازیتوری Public)</strong> و اتصال آن به <strong>اپلیکیشن Flutter (اندروید و ویندوز)</strong> را از صفر تا اجرای کامل توضیح می‌دهد.
+      </p>
+      <div class="progress-bar-wrap">
+        <div class="progress-header">
+          <span>پیشرفت راه‌اندازی شما</span>
+          <span id="progress-text">۰ از ۸ مرحله تکمیل شده</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <h2>فهرست مراحل</h2>
+      <ol>
+        <li><a href="#step-1">ساخت اپلیکیشن تلگرام و دریافت API ID / API Hash</a></li>
+        <li><a href="#step-2">تولید Session String روی سیستم خودتان</a></li>
+        <li><a href="#step-3">ساخت ریپازیتوری Public در گیت‌هاب و پوش کردن کدها</a></li>
+        <li><a href="#step-4">ثبت Secrets و بررسی دسترسی‌های GitHub Actions</a></li>
+        <li><a href="#step-5">ساخت توکن PAT برای اپلیکیشن فلاتر</a></li>
+        <li><a href="#step-6">پیکربندی کانال‌های مبدا، مقصد و زمان‌بندی</a></li>
+        <li><a href="#step-7">اجرا و بیلد اپلیکیشن فلاتر (ویندوز و اندروید)</a></li>
+        <li><a href="#step-8">اتصال اپلیکیشن به گیت‌هاب و تست نهایی</a></li>
+      </ol>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step-card" id="step-1">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۱</span>
+          <h2>دریافت API ID و API Hash تلگرام</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="1" />
+          انجام شد
+        </label>
+      </div>
+      <ol>
+        <li>وارد سایت رسمی تلگرام به نشانی <code class="inline">https://my.telegram.org</code> شوید و با شماره اکانتی که می‌خواهید ربات با آن کار کند وارد شوید.</li>
+        <li>به بخش <strong>API development tools</strong> بروید.</li>
+        <li>اگر قبلاً اپلیکیشنی نساخته‌اید، فرم را پر کنید (مثلاً نام دلخواه و پلتفرم <code class="inline">Desktop</code> یا <code class="inline">Other</code>) و روی <strong>Create application</strong> بزنید.</li>
+        <li>دو مقدار <code class="inline">App api_id</code> (یک عدد) و <code class="inline">App api_hash</code> (یک رشته حروف و اعداد) را یادداشت کنید.</li>
+      </ol>
+      <div class="alert alert-warn">
+        <strong>توجه مهم:</strong> این اکانت تلگرام باید در تمام <strong>کانال‌های مقصد</strong> دسترسی <strong>ادمین (ارسال پیام)</strong> داشته باشد، و در <strong>کانال‌های مبدا</strong> (اگر خصوصی هستند) عضو باشد.
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-card" id="step-2">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۲</span>
+          <h2>تولید Session String روی سیستم خودتان</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="2" />
+          انجام شد
+        </label>
+      </div>
+      <p>برای اینکه GitHub Actions بدون نیاز به ورود مجدد و دریافت کد تایید به تلگرام وصل شود، باید یک بار روی سیستم خودتان <code class="inline">Session String</code> بسازید:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+        <pre>pip install -r backend/requirements.txt
+python backend/generate_session.py</pre>
+      </div>
+      <ol>
+        <li>اسکریپت از شما <code class="inline">TELEGRAM_API_ID</code> و <code class="inline">TELEGRAM_API_HASH</code> را می‌پرسد.</li>
+        <li>سپس شماره تلفن اکانت (مثلاً <code class="inline">+98912...</code>) و کد تایید ارسال‌شده به تلگرام را وارد کنید (اگر رمز دو مرحله‌ای دارید آن را هم وارد کنید).</li>
+        <li>در پایان، یک رشته طولانی چاپ می‌شود؛ آن را با دقت کپی و در جای امن نگه دارید.</li>
+      </ol>
+      <div class="alert alert-danger">
+        <strong>هشدار امنیتی:</strong> هرگز <code class="inline">API_ID</code>، <code class="inline">API_HASH</code> و <code class="inline">SESSION_STRING</code> را داخل فایل‌های کد یا فایل‌های JSON قرار ندهید؛ چون ریپازیتوری شما <strong>Public</strong> است و همه می‌توانند محتوای فایل‌ها را ببینند.
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-card" id="step-3">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۳</span>
+          <h2>ساخت ریپازیتوری Public در گیت‌هاب و آپلود پروژه</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="3" />
+          انجام شد
+        </label>
+      </div>
+      <ol>
+        <li>در گیت‌هاب یک ریپازیتوری جدید با وضعیت <strong>Public</strong> بسازید (مثلاً با نام <code class="inline">new_forwarder_config</code>) و بدون ساخت README اولیه آن را ایجاد کنید.</li>
+        <li>در پوشه پروژه دستورات زیر را اجرا کنید (آدرس ریپازیتوری خودتان را جایگزین کنید):</li>
+      </ol>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+        <pre>git init
+git branch -M main
+git add .
+git commit -m "Initial commit: Telegram V2Ray & Sing-box forwarder"
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main</pre>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step-card" id="step-4">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۴</span>
+          <h2>ثبت GitHub Secrets و بررسی مجوز Actions</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="4" />
+          انجام شد
+        </label>
+      </div>
+      <p>در صفحه ریپازیتوری خود در گیت‌هاب به مسیر <code class="inline">Settings → Secrets and variables → Actions</code> بروید و روی <strong>New repository secret</strong> کلیک کنید و دقیقاً این سه نام را بسازید:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>نام Secret (دقیق)</th>
+            <th>مقدار</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="inline">TELEGRAM_API_ID</code></td>
+            <td>عدد API ID دریافتی از مرحله ۱</td>
+          </tr>
+          <tr>
+            <td><code class="inline">TELEGRAM_API_HASH</code></td>
+            <td>رشته API Hash دریافتی از مرحله ۱</td>
+          </tr>
+          <tr>
+            <td><code class="inline">TELEGRAM_SESSION_STRING</code></td>
+            <td>رشته خروجی مرحله ۲</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>سپس به مسیر <code class="inline">Settings → Actions → General</code> بروید و در بخش <strong>Workflow permissions</strong> مطمئن شوید گزینه <strong>Read and write permissions</strong> انتخاب و ذخیره شده است (تا اکشن بتواند <code class="inline">data/state.json</code> و <code class="inline">data/stats.json</code> را آپدیت و پوش کند).</p>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step-card" id="step-5">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۵</span>
+          <h2>ساخت توکن PAT برای اپلیکیشن فلاتر</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="5" />
+          انجام شد
+        </label>
+      </div>
+      <p>اپلیکیشن فلاتر برای ویرایش کانال‌ها/تنظیمات و اجرای دستی اکشن به GitHub API متصل می‌شود. برای امنیت بیشتر، یک <strong>Fine-grained Personal Access Token</strong> محدود به همین یک ریپازیتوری بسازید:</p>
+      <ol>
+        <li>در گیت‌هاب روی پروفایل خود بزنید و به <code class="inline">Settings → Developer settings → Personal access tokens → Fine-grained tokens</code> بروید.</li>
+        <li>روی <strong>Generate new token</strong> کلیک کنید.</li>
+        <li>در بخش <strong>Repository access</strong> گزینه <strong>Only select repositories</strong> را بزنید و ریپازیتوری خود را انتخاب کنید.</li>
+        <li>در بخش <strong>Permissions → Repository permissions</strong> این دو دسترسی را تنظیم کنید:
+          <ul>
+            <li><strong>Contents</strong>: <code class="inline">Read and write</code> (برای خواندن آمار و ویرایش فایل‌های کانفیگ JSON)</li>
+            <li><strong>Actions</strong>: <code class="inline">Read and write</code> (برای دکمه «اجرای دستی الان» و مشاهده تاریخچه اجرا)</li>
+          </ul>
+        </li>
+        <li>توکن را بسازید و کپی کنید. این توکن فقط داخل دستگاه خودتان در اپ فلاتر ذخیره می‌شود.</li>
+      </ol>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step-card" id="step-6">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۶</span>
+          <h2>ساختار فایل‌های تنظیمات و حافظه (آشنایی سریع)</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="6" />
+          انجام شد
+        </label>
+      </div>
+      <p>تمام این موارد را می‌توانید هم از داخل <strong>اپلیکیشن فلاتر</strong> تغییر دهید و هم مستقیماً در فایل‌های مخزن ببینید:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>فایل</th>
+            <th>کاربرد</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="inline">config/sources.json</code></td>
+            <td>لیست کانال‌های مبدا (<code class="inline">@username</code> یا آیدی عددی <code class="inline">-100...</code>). نمونه اولیه غیرفعال است؛ از اپ کانال‌های مجاز خودتان را اضافه و فعال کنید.</td>
+          </tr>
+          <tr>
+            <td><code class="inline">config/destinations.json</code></td>
+            <td>لیست کانال‌های مقصد به همراه متن پایانی اختصاصی (<code class="inline">footer_text</code>)، برچسب ریمارک و فیلتر پروتکل/مبدا.</td>
+          </tr>
+          <tr>
+            <td><code class="inline">config/settings.json</code></td>
+            <td>تنظیم بازه زمانی (<code class="inline">interval_hours</code> پیش‌فرض ۳ ساعت)، فعال/غیرفعال کردن ربات، تاخیر بین پیام‌ها، تست TCP و سقف حافظه.</td>
+          </tr>
+          <tr>
+            <td><code class="inline">data/state.json</code></td>
+            <td>حافظه JSON ربات: نگهداری آخرین <code class="inline">message_id</code> هر کانال مبدا و هش‌های <code class="inline">SHA-256</code> کانفیگ‌های ارسالی برای جلوگیری از ارسال تکراری.</td>
+          </tr>
+          <tr>
+            <td><code class="inline">data/stats.json</code></td>
+            <td>آمار کل کانفیگ‌های پیداشده، ارسال‌شده، تکراری‌ها و لیست آخرین کانفیگ‌های ارسال‌شده برای نمایش در داشبورد اپ.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="alert alert-ok">
+        <strong>نکته زمان‌بندی:</strong> فایل <code class="inline">.github/workflows/forwarder.yml</code> به‌صورت خودکار هر ۱ ساعت یک‌بار اجرا می‌شود، اما اسکریپت چک می‌کند که آیا از <code class="inline">last_check_at</code> به اندازه <code class="inline">interval_hours</code> (مثلاً ۳ ساعت) گذشته است یا خیر؛ بنابراین تغییر بازه زمانی از داخل اپ فلاتر فوراً و بدون نیاز به تغییر کد ورک‌فلو اعمال می‌شود.
+      </div>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="step-card" id="step-7">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۷</span>
+          <h2>اجرا و بیلد اپلیکیشن فلاتر (ویندوز و اندروید)</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="7" />
+          انجام شد
+        </label>
+      </div>
+      <p>وارد پوشه <code class="inline">app</code> شوید و وابستگی‌ها را بگیرید:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+        <pre>cd app
+flutter pub get</pre>
+      </div>
+      <p><strong>اجرا یا بیلد نسخه ویندوز:</strong></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+        <pre># اجرای مستقیم روی ویندوز
+flutter run -d windows
+
+# ساخت فایل نصبی/اجرایی Release برای ویندوز
+flutter build windows --release</pre>
+      </div>
+      <p><strong>ساخت فایل APK برای اندروید:</strong></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+        <pre>flutter build apk --release</pre>
+      </div>
+      <p>خروجی APK در مسیر <code class="inline">app/build/app/outputs/flutter-apk/app-release.apk</code> ساخته می‌شود که می‌توانید روی گوشی نصب کنید.</p>
+    </section>
+
+    <!-- STEP 8 -->
+    <section class="step-card" id="step-8">
+      <div class="step-title">
+        <div class="step-badge-wrap">
+          <span class="step-num">۸</span>
+          <h2>اتصال اپلیکیشن به گیت‌هاب و اولین تست واقعی</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" data-step="8" />
+          انجام شد
+        </label>
+      </div>
+      <ol>
+        <li>اپلیکیشن را باز کنید و به تب <strong>اتصال گیت‌هاب</strong> بروید.</li>
+        <li>نام کاربری گیت‌هاب (<code class="inline">Owner</code>)، نام ریپازیتوری (<code class="inline">Repository</code>)، شاخه (<code class="inline">main</code>) و توکن <strong>PAT</strong> مرحله ۵ را وارد کنید.</li>
+        <li>روی <strong>تست اتصال</strong> بزنید؛ باید نام مخزن با وضعیت <code class="inline">Public</code> نمایش داده شود. سپس <strong>ذخیره و بارگذاری اطلاعات</strong> را بزنید.</li>
+        <li>در تب <strong>مبداها</strong> کانال‌های مبدا را اضافه و فعال کنید (نمونه غیرفعال اولیه را حذف یا ویرایش کنید).</li>
+        <li>در تب <strong>مقصدها</strong> کانال مقصد خود را اضافه کنید و <strong>متن پایانی اختصاصی</strong> (آدرس کانال + شعار) را بنویسید.</li>
+        <li>در تب <strong>تنظیمات</strong> مطمئن شوید بازه زمانی روی مقدار دلخواه (مثلاً هر ۳ ساعت) و کلید فعال بودن ربات روشن است، سپس ذخیره کنید.</li>
+        <li>به تب <strong>داشبورد</strong> برگردید و دکمه <strong>اجرای دستی الان</strong> را بزنید. پس از ۱ الی ۲ دقیقه روی دکمه <strong>بروزرسانی</strong> بزنید تا نتیجه اجرا، آمار و آخرین کانفیگ‌های ارسال‌شده را ببینید!</li>
+      </ol>
+      <div class="alert alert-warn">
+        <strong>عیب‌یابی سریع:</strong>
+        <ul>
+          <li>اگر دکمه «اجرای دستی الان» خطای <code class="inline">403</code> یا <code class="inline">404</code> داد، بررسی کنید توکن PAT دسترسی <code class="inline">Actions: Read and write</code> داشته باشد و فایل <code class="inline">.github/workflows/forwarder.yml</code> روی شاخه <code class="inline">main</code> پوش شده باشد.</li>
+          <li>اگر پیام «No enabled sources or destinations» دیدید، مطمئن شوید سوئیچ فعال‌سازی حداقل یک کانال مبدا و یک کانال مقصد در اپ روشن باشد.</li>
+          <li>برای کانال‌های خصوصی که یوزرنیم ندارند، از آیدی عددی با پیشوند <code class="inline">-100</code> استفاده کنید.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      ساخته‌شده برای پروژه Telegram V2Ray &amp; Sing-box Config Forwarder
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "forwarder_guide_checks_v1";
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+
+    function updateProgress() {
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const total = checkboxes.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("progress-text").textContent =
+        `${done} از ${total} مرحله تکمیل شده (${pct}%)`;
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(saved[cb.dataset.step]);
+        });
+      } catch (_) {}
+      updateProgress();
+    }
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const state = {};
+        checkboxes.forEach((item) => {
+          state[item.dataset.step] = item.checked;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        updateProgress();
+      });
+    });
+
+    function copyCode(btn) {
+      const pre = btn.parentElement.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "کپی شد!";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1500);
+      });
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

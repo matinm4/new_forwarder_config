@@ -1,0 +1,60 @@
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
+
+from forwarder.telegram_worker import (
+    is_run_due,
+    process_extracted_payloads,
+    select_configs_for_destination,
+)
+
+
+def test_interval_gating():
+    now = datetime.now(timezone.utc)
+    settings = {"enabled": True, "interval_hours": 3}
+
+    due, _ = is_run_due(settings, {"last_check_at": (now - timedelta(hours=1)).isoformat()})
+    assert due is False
+
+    due, _ = is_run_due(settings, {"last_check_at": (now - timedelta(hours=3)).isoformat()})
+    assert due is True
+
+    due, _ = is_run_due(settings, {"last_check_at": (now - timedelta(minutes=10)).isoformat()}, force=True)
+    assert due is True
+
+    due, _ = is_run_due({"enabled": False, "interval_hours": 3}, {"last_check_at": None}, force=False)
+    assert due is False
+
+
+def test_dedup_and_routing_filters():
+    payloads = [
+        (
+            "vless://11111111-1111-1111-1111-111111111111@a.example.com:443#NL @src1\n"
+            "vless://11111111-1111-1111-1111-111111111111@a.example.com:443#NL @other\n"
+            "trojan://pass@b.example.com:443#DE",
+            None,
+            None,
+        )
+    ]
+    extracted, invalid = process_extracted_payloads("src1", payloads, ["src1"], True)
+    assert invalid == 0
+    assert len(extracted) == 3
+
+    dest_vless_only = {
+        "id": "dest1",
+        "source_ids": ["src1"],
+        "allowed_protocols": ["vless"],
+    }
+    selected, dup_cnt = select_configs_for_destination(extracted, dest_vless_only, [])
+    # One duplicate vless in same batch, one trojan filtered out by allowed_protocols
+    assert len(selected) == 1
+    assert dup_cnt == 1
+
+    # Second run with previous hash present skips the remaining vless
+    selected2, dup_cnt2 = select_configs_for_destination(
+        extracted, dest_vless_only, [selected[0].dedup_hash]
+    )
+    assert len(selected2) == 0
+    assert dup_cnt2 == 2
