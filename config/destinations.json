@@ -1,16 +1,3 @@
 {
-  "destinations": [
-    {
-      "id": "example_dest_channel",
-      "username": "@example_dest_channel",
-      "title": "My Destination Channel",
-      "enabled": false,
-      "footer_text": "🚀 جدیدترین کانفیگ‌های پرسرعت و تست‌شده\n📢 @example_dest_channel",
-      "allowed_protocols": [],
-      "source_ids": [],
-      "configs_per_message": 5,
-      "wrap_in_code_block": true,
-      "remark_suffix": "@example_dest_channel"
-    }
-  ]
+  "destinations": []
 }
