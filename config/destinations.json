@@ -1,3 +1,16 @@
 {
-  "destinations": []
+  "destinations": [
+    {
+      "id": "HyperConfigPro",
+      "username": "@HyperConfigPro",
+      "title": "HyperConfigPro",
+      "enabled": true,
+      "footer_text": "بهترین کانفیگ هارو از ما بخواهید",
+      "allowed_protocols": [],
+      "source_ids": [],
+      "configs_per_message": 20,
+      "wrap_in_code_block": true,
+      "remark_suffix": ""
+    }
+  ]
 }
