@@ -1,11 +1,3 @@
 {
-  "sources": [
-    {
-      "id": "example_source_channel",
-      "username": "@example_source_channel",
-      "title": "Sample Source Channel",
-      "enabled": false,
-      "notes": "Enable and replace with a source channel whose owner gave permission"
-    }
-  ]
+  "sources": []
 }
