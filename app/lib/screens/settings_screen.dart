@@ -25,7 +25,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late bool _extractAttachments;
   late bool _removeTelegramFromRemark;
   late bool _replaceEmptyRemarkWithDest;
-  late bool _autoJoinPublicSources;
 
   @override
   void initState() {
@@ -51,7 +50,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _extractAttachments = s.extractAttachments;
     _removeTelegramFromRemark = s.removeTelegramFromRemark;
     _replaceEmptyRemarkWithDest = s.replaceEmptyRemarkWithDest;
-    _autoJoinPublicSources = s.autoJoinPublicSources;
   }
 
   @override
@@ -151,15 +149,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   value: _tcpCheck,
                   onChanged: (v) => setState(() => _tcpCheck = v),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('عضویت خودکار در مبدا عمومی در صورت نیاز تلگرام'),
-                  subtitle: const Text(
-                    'اگر تلگرام تاریخچه کانال عمومی را برای غیراعضا ببندد، ربات به طور خودکار عضو می‌شود.',
-                  ),
-                  value: _autoJoinPublicSources,
-                  onChanged: (v) => setState(() => _autoJoinPublicSources = v),
                 ),
               ],
             ),
@@ -261,7 +250,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       extractAttachments: _extractAttachments,
       removeTelegramFromRemark: _removeTelegramFromRemark,
       replaceEmptyRemarkWithDest: _replaceEmptyRemarkWithDest,
-      autoJoinPublicSources: _autoJoinPublicSources,
     );
 
     try {

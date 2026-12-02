@@ -14,7 +14,6 @@ from typing import Any
 from telethon import TelegramClient
 from telethon.errors import ChannelPrivateError, FloodWaitError
 from telethon.sessions import StringSession
-from telethon.tl.functions.channels import JoinChannelRequest
 from telethon.tl.types import Channel, ChannelForbidden
 
 from .cleaner import CleanedConfig, clean_config
@@ -108,7 +107,10 @@ def _collect_source_tokens(source: dict[str, Any]) -> list[str]:
 def _describe_entity(entity: Any) -> str:
     etype = type(entity).__name__
     if isinstance(entity, ChannelForbidden):
-        return f"{etype}(id={entity.id}, broadcast={entity.broadcast}, megagroup={entity.megagroup})"
+        return (
+            f"{etype}(id={entity.id}, broadcast={entity.broadcast}, "
+            f"megagroup={entity.megagroup}, until_date={entity.until_date})"
+        )
     if isinstance(entity, Channel):
         return (
             f"{etype}(id={entity.id}, username={entity.username}, "
@@ -152,7 +154,6 @@ async def _fetch_source_messages(
     max_per_run = max(1, int(settings.get("max_messages_per_source_run", 100)))
     extract_attachments = bool(settings.get("extract_attachments", True))
     max_att_bytes = max(1, int(settings.get("max_attachment_size_kb", 512))) * 1024
-    auto_join = bool(settings.get("auto_join_public_sources", True))
 
     try:
         messages = await _iter_source_messages(
@@ -160,28 +161,9 @@ async def _fetch_source_messages(
         )
     except ChannelPrivateError as first_exc:
         entity_info = _describe_entity(entity)
-        can_try_join = (
-            auto_join
-            and isinstance(entity, Channel)
-            and bool(entity.username)
-            and bool(entity.left)
+        raise ChannelPrivateError(request=first_exc.request) from RuntimeError(
+            f"Entity details: {entity_info}"
         )
-        if not can_try_join:
-            raise ChannelPrivateError(request=first_exc.request) from RuntimeError(
-                f"Entity details: {entity_info}"
-            )
-        print(f"Source {ref}: non-member read blocked ({entity_info}); attempting public JoinChannelRequest...")
-        try:
-            await client(JoinChannelRequest(entity))
-            entity = await client.get_entity(ref)
-            messages = await _iter_source_messages(
-                client, entity, cursor, initial_limit, max_per_run
-            )
-        except ChannelPrivateError as join_exc:
-            updated_info = _describe_entity(entity)
-            raise ChannelPrivateError(request=join_exc.request) from RuntimeError(
-                f"Entity details after join attempt: {updated_info}"
-            )
 
     payloads: list[tuple[str, bytes | None, str | None]] = []
     highest_id = cursor

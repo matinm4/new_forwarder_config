@@ -11,6 +11,5 @@
   "extract_attachments": true,
   "max_attachment_size_kb": 512,
   "remove_telegram_from_remark": true,
-  "replace_empty_remark_with_dest": false,
-  "auto_join_public_sources": true
+  "replace_empty_remark_with_dest": false
 }
