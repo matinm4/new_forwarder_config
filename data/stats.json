@@ -4,8 +4,8 @@
   "total_duplicates_skipped": 24,
   "total_invalid_or_offline_skipped": 0,
   "last_run": {
-    "started_at": "2026-12-02T21:55:14.067299+00:00",
-    "finished_at": "2026-12-02T21:55:15.350595+00:00",
+    "started_at": "2026-12-02T21:58:21.276646+00:00",
+    "finished_at": "2026-12-02T21:58:22.824737+00:00",
     "status": "partial_error",
     "reason": "Forced execution",
     "found_count": 0,
@@ -16,6 +16,18 @@
     ]
   },
   "run_history": [
+    {
+      "started_at": "2026-12-02T21:58:21.276646+00:00",
+      "finished_at": "2026-12-02T21:58:22.824737+00:00",
+      "status": "partial_error",
+      "reason": "Forced execution",
+      "found_count": 0,
+      "forwarded_count": 0,
+      "duplicates_skipped": 0,
+      "errors": [
+        "Source ApexConfigVpn error: Telegram API returned CHANNEL_PRIVATE [Entity details: ChannelForbidden(id=4293867430, broadcast=True, megagroup=False)]. Verify with the session account in Telegram that it is not banned, not limited in @SpamBot, and can view this channel."
+      ]
+    },
     {
       "started_at": "2026-12-02T21:55:14.067299+00:00",
       "finished_at": "2026-12-02T21:55:15.350595+00:00",
