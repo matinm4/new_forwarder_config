@@ -5,13 +5,14 @@ from __future__ import annotations
 import asyncio
 import io
 import os
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 from telethon import TelegramClient
-from telethon.errors import FloodWaitError
+from telethon.errors import ChannelPrivateError, FloodWaitError
 from telethon.sessions import StringSession
 
 from .cleaner import CleanedConfig, clean_config
@@ -68,12 +69,20 @@ def is_run_due(settings: dict[str, Any], state: dict[str, Any], force: bool = Fa
     return False, f"Interval not yet reached ({elapsed.total_seconds() / 3600:.2f}h < {interval_hours}h)"
 
 
+_TG_PUBLIC_URL_RE = re.compile(
+    r"^(?:https?://)?(?:t\.me|telegram\.me|telegram\.dog)/(?:s/)?([A-Za-z][A-Za-z0-9_]{3,})(?:/\d+)?/?$"
+)
+
+
 def _normalize_channel_ref(raw_ref: str | int) -> str | int:
     if isinstance(raw_ref, int):
         return raw_ref
     s = str(raw_ref).strip()
     if s.lstrip("-").isdigit():
         return int(s)
+    match = _TG_PUBLIC_URL_RE.match(s)
+    if match:
+        return f"@{match.group(1)}"
     return s
 
 
@@ -337,6 +346,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
             raise RuntimeError("Telegram session string is not authorized or has expired.")
 
         cursors: dict[str, int] = state.setdefault("source_cursors", {})
+        successful_sources = 0
         for source in sources:
             s_key = _source_key(source)
             if not s_key:
@@ -345,6 +355,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 payloads, highest_id = await _fetch_source_messages(
                     client, source, cursors.get(s_key), settings
                 )
+                successful_sources += 1
                 if highest_id is not None and not dry_run:
                     cursors[s_key] = highest_id
 
@@ -359,6 +370,14 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 print(
                     f"Source {s_key}: fetched {len(payloads)} new message(s), extracted {len(extracted_items)} config(s)."
                 )
+            except ChannelPrivateError:
+                err_msg = (
+                    f"Source {s_key} error: Telegram API returned CHANNEL_PRIVATE for GetHistoryRequest "
+                    "(the channel/group is private and the session account is not a member, "
+                    "or the session account was banned from it)."
+                )
+                print(err_msg)
+                errors.append(err_msg)
             except Exception as exc:
                 err_msg = f"Source {s_key} error: {exc}"
                 print(err_msg)
@@ -441,7 +460,12 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
         await client.disconnect()
 
     finished_at = utc_now()
-    status = "success" if not errors else ("partial_error" if forwarded_count > 0 or found_count > 0 else "error")
+    if not errors:
+        status = "success"
+    elif successful_sources > 0 or forwarded_count > 0 or found_count > 0:
+        status = "partial_error"
+    else:
+        status = "error"
 
     run_summary = {
         "started_at": started_at.isoformat(),
@@ -472,4 +496,4 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
         save_json(paths.state, state)
         save_json(paths.stats, stats)
 
-    return 1 if (errors and forwarded_count == 0 and found_count == 0) else 0
+    return 1 if (errors and successful_sources == 0 and forwarded_count == 0 and found_count == 0) else 0

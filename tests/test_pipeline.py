@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from forwarder.telegram_worker import (
+    _normalize_channel_ref,
     is_run_due,
     process_extracted_payloads,
     select_configs_for_destination,
@@ -58,3 +59,12 @@ def test_dedup_and_routing_filters():
     )
     assert len(selected2) == 0
     assert dup_cnt2 == 2
+
+
+def test_normalize_channel_ref():
+    assert _normalize_channel_ref("@ApexConfigVpn") == "@ApexConfigVpn"
+    assert _normalize_channel_ref("https://t.me/ApexConfigVpn") == "@ApexConfigVpn"
+    assert _normalize_channel_ref("https://t.me/s/ApexConfigVpn/123") == "@ApexConfigVpn"
+    assert _normalize_channel_ref("t.me/MyChannel") == "@MyChannel"
+    assert _normalize_channel_ref("-1001234567890") == -1001234567890
+    assert _normalize_channel_ref("https://t.me/+AbCdEf123") == "https://t.me/+AbCdEf123"

@@ -56,6 +56,7 @@ jobs:
           python backend/main.py --repo-root . $FORCE_FLAG
 
       - name: Commit updated state and stats
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
