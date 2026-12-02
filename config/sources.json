@@ -1,3 +1,11 @@
 {
-  "sources": []
+  "sources": [
+    {
+      "id": "ApexConfigVpn",
+      "username": "@ApexConfigVpn",
+      "title": "ApexConfigVpn",
+      "enabled": true,
+      "notes": ""
+    }
+  ]
 }
