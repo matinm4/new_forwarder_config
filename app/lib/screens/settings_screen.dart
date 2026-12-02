@@ -16,15 +16,16 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late bool _enabled;
   late int _intervalHours;
-  late TextEditingController _initialFetchCtrl;
-  late TextEditingController _maxMsgPerSourceCtrl;
-  late TextEditingController _maxPostsDestCtrl;
-  late TextEditingController _delayCtrl;
-  late TextEditingController _dedupMaxCtrl;
+  final TextEditingController _initialFetchCtrl = TextEditingController();
+  final TextEditingController _maxMsgPerSourceCtrl = TextEditingController();
+  final TextEditingController _maxPostsDestCtrl = TextEditingController();
+  final TextEditingController _delayCtrl = TextEditingController();
+  final TextEditingController _dedupMaxCtrl = TextEditingController();
   late bool _tcpCheck;
   late bool _extractAttachments;
   late bool _removeTelegramFromRemark;
   late bool _replaceEmptyRemarkWithDest;
+  late bool _autoJoinPublicSources;
 
   @override
   void initState() {
@@ -41,17 +42,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _syncFromModel(ForwarderSettings s) {
     _enabled = s.enabled;
     _intervalHours = s.intervalHours;
-    _initialFetchCtrl = TextEditingController(text: '${s.initialFetchLimit}');
-    _maxMsgPerSourceCtrl =
-        TextEditingController(text: '${s.maxMessagesPerSourceRun}');
-    _maxPostsDestCtrl =
-        TextEditingController(text: '${s.maxPostsPerDestinationRun}');
-    _delayCtrl = TextEditingController(text: '${s.delayBetweenMessagesSec}');
-    _dedupMaxCtrl = TextEditingController(text: '${s.dedupMaxEntries}');
+    _initialFetchCtrl.text = '${s.initialFetchLimit}';
+    _maxMsgPerSourceCtrl.text = '${s.maxMessagesPerSourceRun}';
+    _maxPostsDestCtrl.text = '${s.maxPostsPerDestinationRun}';
+    _delayCtrl.text = '${s.delayBetweenMessagesSec}';
+    _dedupMaxCtrl.text = '${s.dedupMaxEntries}';
     _tcpCheck = s.tcpCheckEnabled;
     _extractAttachments = s.extractAttachments;
     _removeTelegramFromRemark = s.removeTelegramFromRemark;
     _replaceEmptyRemarkWithDest = s.replaceEmptyRemarkWithDest;
+    _autoJoinPublicSources = s.autoJoinPublicSources;
   }
 
   @override
@@ -151,6 +151,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   value: _tcpCheck,
                   onChanged: (v) => setState(() => _tcpCheck = v),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('عضویت خودکار در مبدا عمومی در صورت نیاز تلگرام'),
+                  subtitle: const Text(
+                    'اگر تلگرام تاریخچه کانال عمومی را برای غیراعضا ببندد، ربات به طور خودکار عضو می‌شود.',
+                  ),
+                  value: _autoJoinPublicSources,
+                  onChanged: (v) => setState(() => _autoJoinPublicSources = v),
                 ),
               ],
             ),
@@ -252,6 +261,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       extractAttachments: _extractAttachments,
       removeTelegramFromRemark: _removeTelegramFromRemark,
       replaceEmptyRemarkWithDest: _replaceEmptyRemarkWithDest,
+      autoJoinPublicSources: _autoJoinPublicSources,
     );
 
     try {

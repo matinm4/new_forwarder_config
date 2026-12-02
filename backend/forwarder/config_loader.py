@@ -70,6 +70,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "max_attachment_size_kb": 512,
     "remove_telegram_from_remark": True,
     "replace_empty_remark_with_dest": False,
+    "auto_join_public_sources": True,
 }
 
 DEFAULT_STATE: dict[str, Any] = {

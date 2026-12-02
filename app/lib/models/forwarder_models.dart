@@ -180,6 +180,7 @@ class ForwarderSettings {
   final int maxAttachmentSizeKb;
   final bool removeTelegramFromRemark;
   final bool replaceEmptyRemarkWithDest;
+  final bool autoJoinPublicSources;
 
   const ForwarderSettings({
     required this.enabled,
@@ -195,6 +196,7 @@ class ForwarderSettings {
     required this.maxAttachmentSizeKb,
     required this.removeTelegramFromRemark,
     required this.replaceEmptyRemarkWithDest,
+    required this.autoJoinPublicSources,
   });
 
   factory ForwarderSettings.fromJson(Map<String, dynamic> json) {
@@ -219,6 +221,8 @@ class ForwarderSettings {
           json['remove_telegram_from_remark'] as bool? ?? true,
       replaceEmptyRemarkWithDest:
           json['replace_empty_remark_with_dest'] as bool? ?? false,
+      autoJoinPublicSources:
+          json['auto_join_public_sources'] as bool? ?? true,
     );
   }
 
@@ -236,6 +240,7 @@ class ForwarderSettings {
         'max_attachment_size_kb': maxAttachmentSizeKb,
         'remove_telegram_from_remark': removeTelegramFromRemark,
         'replace_empty_remark_with_dest': replaceEmptyRemarkWithDest,
+        'auto_join_public_sources': autoJoinPublicSources,
       };
 
   ForwarderSettings copyWith({
@@ -252,6 +257,7 @@ class ForwarderSettings {
     int? maxAttachmentSizeKb,
     bool? removeTelegramFromRemark,
     bool? replaceEmptyRemarkWithDest,
+    bool? autoJoinPublicSources,
   }) {
     return ForwarderSettings(
       enabled: enabled ?? this.enabled,
@@ -272,6 +278,8 @@ class ForwarderSettings {
           removeTelegramFromRemark ?? this.removeTelegramFromRemark,
       replaceEmptyRemarkWithDest:
           replaceEmptyRemarkWithDest ?? this.replaceEmptyRemarkWithDest,
+      autoJoinPublicSources:
+          autoJoinPublicSources ?? this.autoJoinPublicSources,
     );
   }
 }

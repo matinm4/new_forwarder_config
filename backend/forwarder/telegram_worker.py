@@ -14,6 +14,8 @@ from typing import Any
 from telethon import TelegramClient
 from telethon.errors import ChannelPrivateError, FloodWaitError
 from telethon.sessions import StringSession
+from telethon.tl.functions.channels import JoinChannelRequest
+from telethon.tl.types import Channel, ChannelForbidden
 
 from .cleaner import CleanedConfig, clean_config
 from .config_loader import RepoPaths, load_all, save_json
@@ -103,6 +105,39 @@ def _collect_source_tokens(source: dict[str, Any]) -> list[str]:
     return tokens
 
 
+def _describe_entity(entity: Any) -> str:
+    etype = type(entity).__name__
+    if isinstance(entity, ChannelForbidden):
+        return f"{etype}(id={entity.id}, broadcast={entity.broadcast}, megagroup={entity.megagroup})"
+    if isinstance(entity, Channel):
+        return (
+            f"{etype}(id={entity.id}, username={entity.username}, "
+            f"broadcast={entity.broadcast}, megagroup={entity.megagroup}, "
+            f"left={entity.left}, restricted={entity.restricted})"
+        )
+    return etype
+
+
+async def _iter_source_messages(
+    client: TelegramClient,
+    entity: Any,
+    cursor: int | None,
+    initial_limit: int,
+    max_per_run: int,
+) -> list[Any]:
+    messages = []
+    if cursor and cursor > 0:
+        async for msg in client.iter_messages(
+            entity, min_id=cursor, limit=max_per_run, reverse=True
+        ):
+            messages.append(msg)
+    else:
+        async for msg in client.iter_messages(entity, limit=initial_limit):
+            messages.append(msg)
+        messages.sort(key=lambda m: m.id)
+    return messages
+
+
 async def _fetch_source_messages(
     client: TelegramClient,
     source: dict[str, Any],
@@ -117,17 +152,36 @@ async def _fetch_source_messages(
     max_per_run = max(1, int(settings.get("max_messages_per_source_run", 100)))
     extract_attachments = bool(settings.get("extract_attachments", True))
     max_att_bytes = max(1, int(settings.get("max_attachment_size_kb", 512))) * 1024
+    auto_join = bool(settings.get("auto_join_public_sources", True))
 
-    messages = []
-    if cursor and cursor > 0:
-        async for msg in client.iter_messages(
-            entity, min_id=cursor, limit=max_per_run, reverse=True
-        ):
-            messages.append(msg)
-    else:
-        async for msg in client.iter_messages(entity, limit=initial_limit):
-            messages.append(msg)
-        messages.sort(key=lambda m: m.id)
+    try:
+        messages = await _iter_source_messages(
+            client, entity, cursor, initial_limit, max_per_run
+        )
+    except ChannelPrivateError as first_exc:
+        entity_info = _describe_entity(entity)
+        can_try_join = (
+            auto_join
+            and isinstance(entity, Channel)
+            and bool(entity.username)
+            and bool(entity.left)
+        )
+        if not can_try_join:
+            raise ChannelPrivateError(request=first_exc.request) from RuntimeError(
+                f"Entity details: {entity_info}"
+            )
+        print(f"Source {ref}: non-member read blocked ({entity_info}); attempting public JoinChannelRequest...")
+        try:
+            await client(JoinChannelRequest(entity))
+            entity = await client.get_entity(ref)
+            messages = await _iter_source_messages(
+                client, entity, cursor, initial_limit, max_per_run
+            )
+        except ChannelPrivateError as join_exc:
+            updated_info = _describe_entity(entity)
+            raise ChannelPrivateError(request=join_exc.request) from RuntimeError(
+                f"Entity details after join attempt: {updated_info}"
+            )
 
     payloads: list[tuple[str, bytes | None, str | None]] = []
     highest_id = cursor
@@ -370,11 +424,12 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 print(
                     f"Source {s_key}: fetched {len(payloads)} new message(s), extracted {len(extracted_items)} config(s)."
                 )
-            except ChannelPrivateError:
+            except ChannelPrivateError as exc:
+                cause = f" [{exc.__cause__}]" if exc.__cause__ else ""
                 err_msg = (
-                    f"Source {s_key} error: Telegram API returned CHANNEL_PRIVATE for GetHistoryRequest "
-                    "(the channel/group is private and the session account is not a member, "
-                    "or the session account was banned from it)."
+                    f"Source {s_key} error: Telegram API returned CHANNEL_PRIVATE{cause}. "
+                    "Verify with the session account in Telegram that it is not banned, "
+                    "not limited in @SpamBot, and can view this channel."
                 )
                 print(err_msg)
                 errors.append(err_msg)
