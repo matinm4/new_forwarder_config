@@ -1,13 +1,6 @@
 {
   "sources": [
     {
-      "id": "ApexConfigVpn",
-      "username": "@ApexConfigVpn",
-      "title": "ApexConfigVpn",
-      "enabled": true,
-      "notes": ""
-    },
-    {
       "id": "pele_game",
       "username": "@pele_game",
       "title": "کوانتوم کانفیگ",
