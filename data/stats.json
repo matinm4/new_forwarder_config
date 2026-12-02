@@ -1,21 +1,33 @@
 {
-  "total_found": 0,
-  "total_forwarded": 0,
-  "total_duplicates_skipped": 0,
+  "total_found": 269,
+  "total_forwarded": 245,
+  "total_duplicates_skipped": 24,
   "total_invalid_or_offline_skipped": 0,
   "last_run": {
-    "started_at": "2026-12-02T21:49:49.317162+00:00",
-    "finished_at": "2026-12-02T21:49:50.860202+00:00",
-    "status": "error",
+    "started_at": "2026-12-02T21:51:49.929637+00:00",
+    "finished_at": "2026-12-02T21:52:47.368030+00:00",
+    "status": "partial_error",
     "reason": "Forced execution",
-    "found_count": 0,
-    "forwarded_count": 0,
-    "duplicates_skipped": 0,
+    "found_count": 269,
+    "forwarded_count": 245,
+    "duplicates_skipped": 24,
     "errors": [
       "Source ApexConfigVpn error: Telegram API returned CHANNEL_PRIVATE [Entity details: ChannelForbidden(id=4293867430, broadcast=True, megagroup=False)]. Verify with the session account in Telegram that it is not banned, not limited in @SpamBot, and can view this channel."
     ]
   },
   "run_history": [
+    {
+      "started_at": "2026-12-02T21:51:49.929637+00:00",
+      "finished_at": "2026-12-02T21:52:47.368030+00:00",
+      "status": "partial_error",
+      "reason": "Forced execution",
+      "found_count": 269,
+      "forwarded_count": 245,
+      "duplicates_skipped": 24,
+      "errors": [
+        "Source ApexConfigVpn error: Telegram API returned CHANNEL_PRIVATE [Entity details: ChannelForbidden(id=4293867430, broadcast=True, megagroup=False)]. Verify with the session account in Telegram that it is not banned, not limited in @SpamBot, and can view this channel."
+      ]
+    },
     {
       "started_at": "2026-12-02T21:49:49.317162+00:00",
       "finished_at": "2026-12-02T21:49:50.860202+00:00",
@@ -29,5 +41,456 @@
       ]
     }
   ],
-  "recent_configs": []
+  "recent_configs": [
+    {
+      "protocol": "vmess",
+      "host": "67.220.95.3",
+      "port": 18000,
+      "destination": "HyperConfigPro",
+      "hash": "42e42eb922ab",
+      "preview": "vmess://eyJhZGQiOiI2Ny4yMjAuOTUuMyIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAiOiIiLCJob3N0IjoiIiwiaWQiOiJmOGM4ZGMzZC0wZDM3LTQ2YjAtOGIzNC1hNzIzMjg4MmZjZmUiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ0Y3Ai",
+      "sent_at": "2026-12-02T21:52:47.367655+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "213.108.198.158",
+      "port": 8442,
+      "destination": "HyperConfigPro",
+      "hash": "ea780da5ea4f",
+      "preview": "vless://35352039-3820-4532-a031-303120313030@213.108.198.158:8442?security=reality&encryption=none&pbk=pFRfJJDY6TYJq-OVgAqFXhdaeur7gJWJM-RZT8g8yAA&headerType=none&fp=chrome&spx=%2F",
+      "sent_at": "2026-12-02T21:52:47.367649+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "deara.moon-night.ir",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "c10b5f427209",
+      "preview": "vless://1a2a2ae5-660d-40ed-a7cb-f735bf476a1d@deara.moon-night.ir:443?security=reality&encryption=none&pbk=dMBDL7ry94pavIxYmzimeyaCqor6fUNb0v3dzHif9xY&headerType=none&fp=ios&type=tc",
+      "sent_at": "2026-12-02T21:52:47.136091+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "158.101.7.8",
+      "port": 80,
+      "destination": "HyperConfigPro",
+      "hash": "137472d51dec",
+      "preview": "vmess://eyJhZGQiOiIxNTguMTAxLjcuOCIsImFpZCI6MCwiaG9zdCI6IiIsImlkIjoiOTViNDVjNDktZjVjMC00OTU5LWJiNjQtMmI4ZmJjNGE4NjljIiwibmV0Ijoid3MiLCJwYXRoIjoiLyIsInBvcnQiOjgwLCJwcyI6IlsxMjU1NjZd",
+      "sent_at": "2026-12-02T21:52:47.136089+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "rntwo.laoban666.xyz",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "ac11ed6cee6c",
+      "preview": "vmess://eyJhZGQiOiJybnR3by5sYW9iYW42NjYueHl6IiwiYWlkIjoxMCwiaG9zdCI6InJudHdvLmxhb2JhbjY2Ni54eXoiLCJpZCI6IjExNGY1Nzg2LWE4YTAtNDQ2YS1hMzJmLTQ0Njg5MzQ4MDU2MCIsIm5ldCI6IndzIiwicGF0aCI6",
+      "sent_at": "2026-12-02T21:52:47.136086+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "www.ubuntuupdates.com",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "259cc60812e2",
+      "preview": "vmess://eyJhZGQiOiJ3d3cudWJ1bnR1dXBkYXRlcy5jb20iLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6Ind3dy51YnVudHV1cGRhdGVzLmNvbSIsImlkIjoiODNiMDlhNjQtMWVhZi00YzRkLTg5ZWQtODY2ZDRiNmI4",
+      "sent_at": "2026-12-02T21:52:47.136084+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "104.21.221.158",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "eaaf560086d1",
+      "preview": "vless://d342d11e-d224-4463-b982-532309285094@104.21.221.158:443?path=%2F&security=tls&encryption=none&insecure=0&type=ws&allowInsecure=0&sni=ccc.010304.xyz#10",
+      "sent_at": "2026-12-02T21:52:47.136081+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "31.77.68.36",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "e640a99e6dc0",
+      "preview": "vless://7a0348d6-55d3-4c23-b22f-6277fcb2264c@31.77.68.36:443?security=reality&encryption=none&pbk=Daj7jHuHFEC_LV-Fv1fBSaTSQRM9vfgf_DtjMn9svl0&headerType=none&type=tcp&flow=xtls-rpr",
+      "sent_at": "2026-12-02T21:52:47.136079+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "152.228.139.33",
+      "port": 35108,
+      "destination": "HyperConfigPro",
+      "hash": "6e7a81046410",
+      "preview": "vless://81dc0b61-f9fe-4ad6-8b4e-b8c067b73712@152.228.139.33:35108?mode=gun&security=reality&encryption=none&pbk=X_lOw5Zz4SJBa1cRHV4dAq5msYE-ClY5-WNcBmBWRxg&fp=firefox&type=grpc&ser",
+      "sent_at": "2026-12-02T21:52:47.136076+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "213.183.59.214",
+      "port": 9031,
+      "destination": "HyperConfigPro",
+      "hash": "aef66e42acb2",
+      "preview": "ss://YWVzLTI1Ni1jZmI6QndjQVVaazhoVUZBa0RHTg==@213.183.59.214:9031#[125554]",
+      "sent_at": "2026-12-02T21:52:47.136074+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "ai.smrtai.top",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "99aec5cc5af9",
+      "preview": "vless://086bf957-9cd0-4e55-8280-bbef10435b41@ai.smrtai.top:443?security=reality&encryption=none&pbk=R-w7BpNgtryZRBMyRoHx81OnjzAwrKhVtV1EUKLFJzc&host=%2F%3FTELEGRAM%D0%B2%D2%96%E2%8",
+      "sent_at": "2026-12-02T21:52:47.136071+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "5.39.249.167",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "8b8924f90001",
+      "preview": "vmess://eyJ2IjoiMiIsImFkZCI6IjUuMzkuMjQ5LjE2NyIsInBvcnQiOiI0NDMiLCJpZCI6ImRiNTBhMjBlLTdmZjUtNGU3MC05NDhmLTE3Y2M5Y2E3YzE1NCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoi",
+      "sent_at": "2026-12-02T21:52:47.136068+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "152.53.210.68",
+      "port": 8443,
+      "destination": "HyperConfigPro",
+      "hash": "4fffc8188cf6",
+      "preview": "vless://5934cc4f-c17b-41c0-9280-c75eb222f4b7@152.53.210.68:8443?path=/assets/api&security=reality&encryption=none&pbk=O_13gTb5W88d_u8W22JYm15-Ns6eAFg7wSAWpPVFgHQ&fp=firefox&type=xh",
+      "sent_at": "2026-12-02T21:52:47.136064+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "72.56.78.50",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "3aa310a3e894",
+      "preview": "vless://fee2cdd8-55d1-4c5b-a67a-cfde8d45eed0@72.56.78.50:443?encryption=none&fp=&pbk=huH_8n0Dfk4iolIkzrc-qET8ySHWgZAr-i6K6lr6xSs&security=reality&sid=375838bc17c0&sni=sun6-21.usera",
+      "sent_at": "2026-12-02T21:52:47.136056+00:00"
+    },
+    {
+      "protocol": "trojan",
+      "host": "172.67.231.254",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "9b4e36eb01b8",
+      "preview": "trojan://humanity@172.67.231.254:443?path=/assignment&security=tls&insecure=0&host=www.calmlunch.com&type=ws&allowInsecure=0&sni=www.calmlunch.com",
+      "sent_at": "2026-12-02T21:52:47.136033+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "51.83.192.80",
+      "port": 8388,
+      "destination": "HyperConfigPro",
+      "hash": "22b2760d4eb0",
+      "preview": "ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@51.83.192.80:8388",
+      "sent_at": "2026-12-02T21:52:43.905195+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "87.117.234.19",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "81a959d58c9a",
+      "preview": "vless://4d583b2c-2f5a-47d0-8181-e95217fe8cd9@87.117.234.19:443?security=reality&encryption=none&pbk=SiSky02wHz-S0TDHKFTdYhnrlT8Y3CfRsekZlcdLXDY&headerType=none&type=tcp&flow=xtls-r",
+      "sent_at": "2026-12-02T21:52:43.905193+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "static.lotussec.com",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "a00c1fd0a758",
+      "preview": "vless://14b48651-3738-4926-bc09-4c04e87ff80b@static.lotussec.com:443?encryption=none&security=tls&sni=static.lotussec.com&alpn=h2&fp=chrome&allowinsecure=0&type=xhttp&mode=stream-o",
+      "sent_at": "2026-12-02T21:52:43.905191+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "158.173.221.214",
+      "port": 11001,
+      "destination": "HyperConfigPro",
+      "hash": "79271f60459d",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpjNThkMTZlNTkzZDQ0ZjQy@158.173.221.214:11001",
+      "sent_at": "2026-12-02T21:52:43.905188+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "146.75.119.82",
+      "port": 80,
+      "destination": "HyperConfigPro",
+      "hash": "7a27c09c0eea",
+      "preview": "vless://581b91e6-64c8-463e-a00b-5b4dc3f5da00@146.75.119.82:80?type=ws&encryption=none&path=ws/?ed=2048/?2048&host=rb24.ir&security=none",
+      "sent_at": "2026-12-02T21:52:43.905186+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "185.32.6.61",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "4aad40f7d19f",
+      "preview": "vless://0ce122a3-1c91-4cf5-a2cc-67f25e8cb56f@185.32.6.61:443?security=reality&encryption=none&pbk=xy8AHr_xZCNqFOuLq_t2fe4oLlrv5iu38uCQ1hUJ40w&headerType=none&fp=chrome&type=tcp&flo",
+      "sent_at": "2026-12-02T21:52:43.905183+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "38.110.1.246",
+      "port": 18000,
+      "destination": "HyperConfigPro",
+      "hash": "47eb6d1b7995",
+      "preview": "vmess://eyJhZGQiOiIzOC4xMTAuMS4yNDYiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiZjhjOGRjM2QtMGQzNy00NmIwLThiMzQtYTcyMzI4ODJmY2ZlIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNw",
+      "sent_at": "2026-12-02T21:52:43.905180+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "45.198.0.88",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "a9f2544e6f05",
+      "preview": "vless://8263aa5b-601d-4e05-b61d-a70e15d97869@45.198.0.88:443?flow=xtls-rprx-vision&encryption=none&security=reality&sni=pl1.edge.rbullet.net&fp=firefox&pbk=GG5vpbtQpYpZkAa3qQfLe3f9",
+      "sent_at": "2026-12-02T21:52:43.905177+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "82.38.31.176",
+      "port": 8080,
+      "destination": "HyperConfigPro",
+      "hash": "06d7931d88f3",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.176:8080",
+      "sent_at": "2026-12-02T21:52:43.905174+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "fl.private-ai.ir",
+      "port": 58300,
+      "destination": "HyperConfigPro",
+      "hash": "93a754b48d1b",
+      "preview": "vless://a6f263ad-2d3e-42c6-9584-ed80a5b1134d@FL.Private-Ai.IR:58300?security=reality&encryption=mlkem768x25519plus.native.0rtt.l8TDttlIMlrEXkJtX7wfuaItPjVrpjkKg8UJi0g8CafOKIgvcHJYn",
+      "sent_at": "2026-12-02T21:52:43.905170+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "195.26.26.56",
+      "port": 8443,
+      "destination": "HyperConfigPro",
+      "hash": "2a0e416d7acc",
+      "preview": "vless://a78834f6-40de-43ce-bf76-896996d8cb2f@195.26.26.56:8443?security=reality&encryption=none&pbk=d1YSW0ZO0skc1fatN9r5A7rvB1Oz0enOyC3Fn1uQuhM&headerType=none&fp=chrome&spx=%2F676",
+      "sent_at": "2026-12-02T21:52:43.905147+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "45.198.0.88",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "6eb70dd170ef",
+      "preview": "vless://8263aa5b-601d-4e05-b61d-a70e15d97869@45.198.0.88:443?security=reality&encryption=none&pbk=GG5vpbtQpYpZkAa3qQfLe3f9kzym3EU5t8_MYUkX_z0&host=Copy_Shodeh_az_Chanel0111Net&head",
+      "sent_at": "2026-12-02T21:52:40.657895+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "51.158.206.19",
+      "port": 23576,
+      "destination": "HyperConfigPro",
+      "hash": "8c0da9aee606",
+      "preview": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.19:23576?security=reality&encryption=none&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&host=Copy_Shodeh_az_Chanel0111Net&",
+      "sent_at": "2026-12-02T21:52:40.657878+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "31.76.68.160",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "bd4636230afa",
+      "preview": "vless://a0fa7e19-70ec-41e0-b0cc-bcc984d4201a@31.76.68.160:443?security=reality&encryption=none&pbk=0AQ3pWsOFS_OOiYZB-r05YJk-x9G_jmhUpvarpuSNjk&headerType=none&fp=firefox&type=tcp&f",
+      "sent_at": "2026-12-02T21:52:40.657876+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "165.227.231.254",
+      "port": 8080,
+      "destination": "HyperConfigPro",
+      "hash": "d88c9d55356b",
+      "preview": "vmess://eyJhZGQiOiIxNjUuMjI3LjIzMS4yNTQiLCJhaWQiOjQsImhvc3QiOiIiLCJpZCI6IjBjN2NhYTA5LTVjNjktNDJkYy04MDQ4LThlOGIwZDdlZmQ0YSIsIm5ldCI6IndzIiwicGF0aCI6Ii9jY3R2MTMvaGQubTN1OCIsInBvcnQi",
+      "sent_at": "2026-12-02T21:52:40.657874+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "51.161.118.38",
+      "port": 810,
+      "destination": "HyperConfigPro",
+      "hash": "0f61d011b496",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpHIXlCd1BXSDNWYW8=@51.161.118.38:810#[125544]",
+      "sent_at": "2026-12-02T21:52:40.657871+00:00"
+    },
+    {
+      "protocol": "trojan",
+      "host": "104.16.174.44",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "deb45a3ef011",
+      "preview": "trojan://humanity@104.16.174.44:443?security=tls&sni=www.ignitelimit.com&type=ws&path=/assignment&Host=www.ignitelimit.com#[125540]",
+      "sent_at": "2026-12-02T21:52:40.657869+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "dns24.m3hrzd.ir",
+      "port": 1349,
+      "destination": "HyperConfigPro",
+      "hash": "e5ecf84ee12d",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp4TXR2UFI5R0xHYkdYT19zazdDVGgxWmc0RW1oa0NHbA@dns24.m3hrzd.ir:1349",
+      "sent_at": "2026-12-02T21:52:40.657867+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "2.189.255.174",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "10f52765e480",
+      "preview": "vless://27632004-774f-7914-1578-93f7f60244c0@2.189.255.174:443?security=tls&type=tcp&headerType=none&encryption=none&path=&sni=cdn.cloudino.tr&fp=chrome&alpn=http%2F1.1#KP_931928t%",
+      "sent_at": "2026-12-02T21:52:40.657865+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "2.189.255.174",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "e0b543201a58",
+      "preview": "vless://27632004-774f-7914-1578-93f7f60244c0@2.189.255.174:443?security=tls&type=tcp&headerType=none&encryption=none&path=&sni=shop.meowlika.ir&fp=chrome&alpn=http%2F1.1#KP_931928t",
+      "sent_at": "2026-12-02T21:52:40.657862+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "212.80.10.205",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "48c5e0dcf245",
+      "preview": "vless://27632004-774f-7914-1578-93f7f60244c0@212.80.10.205:443?security=tls&type=tcp&headerType=none&encryption=none&path=&sni=new.mehditork.ir&fp=chrome&alpn=http%2F1.1#KP_931928t",
+      "sent_at": "2026-12-02T21:52:40.657860+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "167.88.63.79",
+      "port": 7306,
+      "destination": "HyperConfigPro",
+      "hash": "a6ecb5bd2ed5",
+      "preview": "ss://YWVzLTI1Ni1nY206Rm9PaUdsa0FBOXlQRUdQ@167.88.63.79:7306#[125534]",
+      "sent_at": "2026-12-02T21:52:40.657857+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "13.43.143.31",
+      "port": 22222,
+      "destination": "HyperConfigPro",
+      "hash": "b27a47045959",
+      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@13.43.143.31:22222?encryption=none&security=none&type=tcp#%F0%9F%87%AC%F0%9F%87%A7204245%20|%20%E2%9A%A1%EF%B8%8FTelegram%20%3D",
+      "sent_at": "2026-12-02T21:52:40.657854+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "51.24.136.78",
+      "port": 22223,
+      "destination": "HyperConfigPro",
+      "hash": "32b07d11879d",
+      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@51.24.136.78:22223?encryption=none&security=none&type=tcp#%F0%9F%87%AC%F0%9F%87%A7204241%20|%20%E2%9A%A1%EF%B8%8FTelegram%20%3D",
+      "sent_at": "2026-12-02T21:52:40.657852+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "13.43.143.31",
+      "port": 22224,
+      "destination": "HyperConfigPro",
+      "hash": "ec3691acc0ba",
+      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@13.43.143.31:22224?encryption=none&security=none&type=tcp",
+      "sent_at": "2026-12-02T21:52:40.657849+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "51.24.136.78",
+      "port": 22222,
+      "destination": "HyperConfigPro",
+      "hash": "81cd1232524d",
+      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@51.24.136.78:22222?encryption=none&security=none&type=tcp#(S102)",
+      "sent_at": "2026-12-02T21:52:40.657844+00:00"
+    },
+    {
+      "protocol": "vmess",
+      "host": "104.20.25.166",
+      "port": 2052,
+      "destination": "HyperConfigPro",
+      "hash": "22d50ec9f4e6",
+      "preview": "vmess://eyJ2IjoiMiIsInBzIjoiWzEyNTUyN10gLSDwn4eo8J+HpiBDYW5hZGEiLCJhZGQiOiIxMDQuMjAuMjUuMTY2IiwicG9ydCI6IjIwNTIiLCJ0eXBlIjoibm9uZSIsImlkIjoiZDZiNmQ5ODItZDUyZi00NjVhLWI5ODgtODU2NzBi",
+      "sent_at": "2026-12-02T21:52:40.657840+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "germany.fast.hosting-ip.com",
+      "port": 80,
+      "destination": "HyperConfigPro",
+      "hash": "9f53bcf6d1d8",
+      "preview": "vless://ed052da1-2cdf-451e-8212-cb4f59ba6c39@germany.fast.hosting-ip.com:80/?type=xhttp&path=%2F%3Fed%3D2048&host=cafepedia7.net&mode=auto&security=none",
+      "sent_at": "2026-12-02T21:52:40.657834+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "b5e3b3d591d783f9.monqela.ir",
+      "port": 63581,
+      "destination": "HyperConfigPro",
+      "hash": "f404cb64ef96",
+      "preview": "vless://15c69d65-fcf9-456c-a778-85e674dd14e8@b5e3b3d591d783f9.monqela.ir:63581?security=&encryption=mlkem768x25519plus.native.0rtt.Ae7SpNM3jdnv2J9DawKBCHP43Q8EizlIMHL4Hw6zMRU&heade",
+      "sent_at": "2026-12-02T21:52:40.657785+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "bigshagy.zqpm.ir",
+      "port": 20727,
+      "destination": "HyperConfigPro",
+      "hash": "bf67f911b5eb",
+      "preview": "vless://1804c56d-3302-4d9b-917c-ef5f2e0b00e8@bigshagy.zqpm.ir:20727?security=reality&encryption=none&pbk=PF8LdirtBEOQ_w9-1-i3mhgeFYbIQ1iOu1FPCfxUHQo&headerType=none&fp=chrome&type=",
+      "sent_at": "2026-12-02T21:52:37.401483+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "hw3.divarkhaghazi.com",
+      "port": 465,
+      "destination": "HyperConfigPro",
+      "hash": "b9f147827cbb",
+      "preview": "vless://924e20da-fcad-4e7e-8113-c62d27a0d01e@hw3.divarkhaghazi.com:465?path=%2F&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=hw3.divarkhaghazi.com.&type=ws&allowIns",
+      "sent_at": "2026-12-02T21:52:37.401477+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "104.20.17.210",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "e6f0aba048f7",
+      "preview": "vless://d342d11e-d224-4463-b982-532309285094@104.20.17.210:443?path=%2F&security=tls&encryption=none&insecure=0&host=ccc.010304.xyz&fp=chrome&type=ws&allowInsecure=0&sni=ccc.010304",
+      "sent_at": "2026-12-02T21:52:37.401474+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "178.83.45.226",
+      "port": 2052,
+      "destination": "HyperConfigPro",
+      "hash": "3cc2318357cc",
+      "preview": "vless://1a8ecc41-6e62-431b-8eca-87c2fa4dc286@178.83.45.226:2052?security=none&encryption=none&headerType=none&type=tcp#Ettehadvpn%20|%209",
+      "sent_at": "2026-12-02T21:52:37.401456+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "45.38.190.101",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "3cfb953cacd8",
+      "preview": "vless://55ad002b-6cdf-4d76-81bb-91f3f605afc5@45.38.190.101:443?mode=auto&security=reality&encryption=none&pbk=BwvlA1kuzTnXLIVO4AbvYMgbLG87MWPcwoodcZc_8S0&type=xhttp&sni=google.com&",
+      "sent_at": "2026-12-02T21:52:37.401454+00:00"
+    },
+    {
+      "protocol": "trojan",
+      "host": "70.34.207.14",
+      "port": 443,
+      "destination": "HyperConfigPro",
+      "hash": "29bfb75ea69d",
+      "preview": "trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@70.34.207.14:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=searchhealthcarejobsandbuildmedicalcareerpathway.com",
+      "sent_at": "2026-12-02T21:52:37.401451+00:00"
+    }
+  ]
 }
