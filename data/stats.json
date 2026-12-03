@@ -4,16 +4,26 @@
   "total_duplicates_skipped": 24,
   "total_invalid_or_offline_skipped": 0,
   "last_run": {
-    "started_at": "2026-12-02T22:07:58.903193+00:00",
-    "finished_at": "2026-12-02T22:08:00.596132+00:00",
+    "started_at": "2026-12-03T17:52:24.465166+00:00",
+    "finished_at": "2026-12-03T17:52:25.755465+00:00",
     "status": "success",
-    "reason": "Forced execution",
-    "found_count": 7,
-    "forwarded_count": 7,
+    "reason": "Interval elapsed (19.74h >= 3h)",
+    "found_count": 0,
+    "forwarded_count": 0,
     "duplicates_skipped": 0,
     "errors": []
   },
   "run_history": [
+    {
+      "started_at": "2026-12-03T17:52:24.465166+00:00",
+      "finished_at": "2026-12-03T17:52:25.755465+00:00",
+      "status": "success",
+      "reason": "Interval elapsed (19.74h >= 3h)",
+      "found_count": 0,
+      "forwarded_count": 0,
+      "duplicates_skipped": 0,
+      "errors": []
+    },
     {
       "started_at": "2026-12-02T22:07:58.903193+00:00",
       "finished_at": "2026-12-02T22:08:00.596132+00:00",
