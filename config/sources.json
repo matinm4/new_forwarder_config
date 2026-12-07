@@ -48,6 +48,13 @@
       "title": "ToxicVid",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "filembad",
+      "username": "@filembad",
+      "title": "کانفیگ vpn ویتوری نت ملی",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
