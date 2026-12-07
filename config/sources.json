@@ -20,6 +20,13 @@
       "title": "PrivateVPNs",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "Farah_VPN",
+      "username": "@Farah_VPN",
+      "title": "FarahVPN | فراح وی پی ان",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
