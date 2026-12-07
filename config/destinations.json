@@ -71,6 +71,18 @@
       "configs_per_message": 5,
       "wrap_in_code_block": true,
       "remark_suffix": ""
+    },
+    {
+      "id": "StormNodeVPN",
+      "username": "@StormNodeVPN",
+      "title": "@StormNodeVPN",
+      "enabled": true,
+      "footer_text": "━━━━━━━━━━━━━━━━━━\n⛈️ قدرت اتصال، فراتر از محدودیت‌ها!\n\n⚡ کانفیگ‌های رایگان V2Ray\n🔄 دسترسی به کانفیگ‌های جدید\n\n🌐 همیشه همراه شما برای اتصالی بهتر\n\n📡 @StormNodeVPN\n━━━━━━━━━━━━━━━━━━",
+      "allowed_protocols": [],
+      "source_ids": [],
+      "configs_per_message": 5,
+      "wrap_in_code_block": true,
+      "remark_suffix": ""
     }
   ]
 }
