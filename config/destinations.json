@@ -35,6 +35,18 @@
       "configs_per_message": 50,
       "wrap_in_code_block": true,
       "remark_suffix": ""
+    },
+    {
+      "id": "TunnelFlow",
+      "username": "@TunnelFlow",
+      "title": "Tunnel Flow",
+      "enabled": true,
+      "footer_text": "❤️ امیدواریم همیشه اتصال پایداری داشته باشی!\n\n🔗 کانفیگ‌های بیشتر:\n@TunnelFlow",
+      "allowed_protocols": [],
+      "source_ids": [],
+      "configs_per_message": 5,
+      "wrap_in_code_block": true,
+      "remark_suffix": ""
     }
   ]
 }
