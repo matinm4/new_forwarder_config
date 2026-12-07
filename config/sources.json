@@ -13,6 +13,13 @@
       "title": "کانفیگ V2ray",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "PrivateVPNs",
+      "username": "@PrivateVPNs",
+      "title": "PrivateVPNs",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
