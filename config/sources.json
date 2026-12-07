@@ -34,6 +34,13 @@
       "title": "ꪜ 𝐂𝐎𝐍𝐅𝐈𝐍𝐆",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "ConfigsHUB",
+      "username": "@ConfigsHUB",
+      "title": "ConfigsHUB",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
