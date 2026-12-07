@@ -23,6 +23,18 @@
       "configs_per_message": 25,
       "wrap_in_code_block": true,
       "remark_suffix": ""
+    },
+    {
+      "id": "IRAN NET VPN",
+      "username": "IRAN NET VPN",
+      "title": "@irannetvpn",
+      "enabled": true,
+      "footer_text": "━━━━━━━━━━━━━━\n🌐 IRAN NET VPN\n⚡ Stay Connected!\n\n❤️ حمایت یادت نره\n📡 @irannetvpn\n━━━━━━━━━━━━━━",
+      "allowed_protocols": [],
+      "source_ids": [],
+      "configs_per_message": 50,
+      "wrap_in_code_block": true,
+      "remark_suffix": ""
     }
   ]
 }
