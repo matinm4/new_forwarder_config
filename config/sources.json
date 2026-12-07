@@ -41,6 +41,13 @@
       "title": "ConfigsHUB",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "ToxicVid",
+      "username": "@ToxicVid",
+      "title": "ToxicVid",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
