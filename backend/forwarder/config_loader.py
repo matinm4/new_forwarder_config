@@ -46,12 +46,15 @@ def load_json(path: Path, default: dict[str, Any] | None = None) -> dict[str, An
     return data
 
 
-def save_json(path: Path, data: dict[str, Any]) -> None:
-    """Write a JSON object prettily with UTF-8 encoding."""
+def save_json(path: Path, data: dict[str, Any], compact: bool = False) -> None:
+    """Write a JSON object atomically with UTF-8 encoding."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     with tmp_path.open("w", encoding="utf-8", newline="\n") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=2)
+        if compact:
+            json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     tmp_path.replace(path)
 

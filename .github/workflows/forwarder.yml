@@ -2,8 +2,8 @@ name: Telegram Config Forwarder
 
 on:
   schedule:
-    # Runs hourly; backend checks config/settings.json -> interval_hours (e.g. every 3 hours)
-    - cron: "0 * * * *"
+    # Off-peak minute reduces GitHub Actions cron queueing; backend enforces settings.json -> interval_hours
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       force_run:
@@ -45,6 +45,7 @@ jobs:
 
       - name: Run Telegram config forwarder
         env:
+          PYTHONUNBUFFERED: "1"
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           TELEGRAM_SESSION_STRING: ${{ secrets.TELEGRAM_SESSION_STRING }}

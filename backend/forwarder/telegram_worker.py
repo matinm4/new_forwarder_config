@@ -24,6 +24,9 @@ from .health_check import check_tcp
 
 SUPPORTED_DOC_EXTS = {".txt", ".json", ".conf", ".yaml", ".yml"}
 INTERVAL_TOLERANCE = timedelta(minutes=5)
+# shortcut: 64-bit SHA-256 prefix keeps state.json under GitHub's 1 MB Contents API limit up to ~10 destinations; switch to split state files or the Git Blobs API beyond that
+DEDUP_HASH_LEN = 16
+MAX_FLOOD_WAIT_SEC = 300
 
 
 @dataclass
@@ -87,6 +90,10 @@ def _normalize_channel_ref(raw_ref: str | int) -> str | int:
     return s
 
 
+def _canonical_channel_id(raw_ref: str | int) -> str:
+    return str(_normalize_channel_ref(raw_ref)).strip().lstrip("@").lower()
+
+
 def _source_key(source: dict[str, Any]) -> str:
     return str(source.get("id") or source.get("username") or "").strip()
 
@@ -127,16 +134,14 @@ async def _iter_source_messages(
     initial_limit: int,
     max_per_run: int,
 ) -> list[Any]:
-    messages = []
-    if cursor and cursor > 0:
-        async for msg in client.iter_messages(
-            entity, min_id=cursor, limit=max_per_run, reverse=True
-        ):
-            messages.append(msg)
-    else:
-        async for msg in client.iter_messages(entity, limit=initial_limit):
-            messages.append(msg)
-        messages.sort(key=lambda m: m.id)
+    # Always pull the newest messages so high-volume channels don't fall behind on stale configs.
+    kwargs: dict[str, Any] = (
+        {"min_id": cursor, "limit": max_per_run}
+        if cursor and cursor > 0
+        else {"limit": initial_limit}
+    )
+    messages = [msg async for msg in client.iter_messages(entity, **kwargs)]
+    messages.sort(key=lambda m: m.id)
     return messages
 
 
@@ -227,32 +232,47 @@ async def _send_post_with_retry(
     client: TelegramClient,
     entity: Any,
     post: FormattedPost,
-) -> None:
-    """Send a single post, honoring Telegram FloodWaitError automatically."""
+) -> int | None:
+    """Send a single post, waiting out Telegram's full FloodWaitError cooldown up to MAX_FLOOD_WAIT_SEC."""
     for attempt in range(3):
         try:
             if post.as_document and post.document_content is not None:
                 bio = io.BytesIO(post.document_content.encode("utf-8"))
                 bio.name = post.document_name or "singbox.json"
-                await client.send_file(
+                sent = await client.send_file(
                     entity,
                     file=bio,
                     caption=post.text,
                     parse_mode=post.parse_mode,
                 )
             else:
-                await client.send_message(
+                sent = await client.send_message(
                     entity,
                     message=post.text,
                     parse_mode=post.parse_mode,
                     link_preview=False,
                 )
-            return
+            return getattr(sent, "id", None)
         except FloodWaitError as exc:
-            wait_s = min(int(exc.seconds) + 2, 120)
+            wait_s = int(exc.seconds) + 2
+            if wait_s > MAX_FLOOD_WAIT_SEC:
+                raise RuntimeError(
+                    f"FloodWaitError requires {exc.seconds}s (> {MAX_FLOOD_WAIT_SEC}s cap)"
+                ) from exc
             print(f"FloodWaitError: sleeping {wait_s}s (attempt {attempt + 1}/3)")
             await asyncio.sleep(wait_s)
     raise RuntimeError("Exceeded retry attempts after FloodWaitError")
+
+
+def interleave_round_robin(queues: list[tuple[Any, list[Any]]]) -> list[tuple[Any, Any]]:
+    """Interleave destination post queues one post per turn to stay under per-channel burst limits."""
+    interleaved: list[tuple[Any, Any]] = []
+    max_len = max((len(items) for _, items in queues), default=0)
+    for idx in range(max_len):
+        for owner, items in queues:
+            if idx < len(items):
+                interleaved.append((owner, items[idx]))
+    return interleaved
 
 
 def process_extracted_payloads(
@@ -292,8 +312,14 @@ def select_configs_for_destination(
     candidates: list[SourcedConfig],
     destination: dict[str, Any],
     sent_hashes: list[str],
+    source_identities: dict[str, str] | None = None,
 ) -> tuple[list[CleanedConfig], int]:
-    """Pure helper: filter by source/protocol and deduplicate against destination history."""
+    """Pure helper: skip self-loops, filter by source/protocol, and deduplicate using normalized prefixes."""
+    dest_identities = {
+        _canonical_channel_id(v)
+        for v in (destination.get("id", ""), destination.get("username", ""))
+        if str(v).strip()
+    }
     allowed_sources = {
         str(s).strip() for s in (destination.get("source_ids") or []) if str(s).strip()
     }
@@ -303,19 +329,27 @@ def select_configs_for_destination(
         if str(p).strip()
     }
 
-    seen = set(sent_hashes)
+    seen = {h[:DEDUP_HASH_LEN] for h in sent_hashes}
     selected: list[CleanedConfig] = []
     duplicates_skipped = 0
 
     for item in candidates:
+        src_ident = (
+            source_identities.get(item.source_id)
+            if source_identities
+            else None
+        ) or _canonical_channel_id(item.source_id)
+        if src_ident in dest_identities:
+            continue
         if allowed_sources and item.source_id not in allowed_sources:
             continue
         if allowed_protocols and item.config.protocol.lower() not in allowed_protocols:
             continue
-        if item.config.dedup_hash in seen:
+        short_hash = item.config.dedup_hash[:DEDUP_HASH_LEN]
+        if short_hash in seen:
             duplicates_skipped += 1
             continue
-        seen.add(item.config.dedup_hash)
+        seen.add(short_hash)
         selected.append(item.config)
 
     return selected, duplicates_skipped
@@ -362,7 +396,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
             "duplicates_skipped": 0,
             "errors": [],
         }
-        save_json(paths.state, state)
+        save_json(paths.state, state, compact=True)
         save_json(paths.stats, stats)
         return 0
 
@@ -430,7 +464,19 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
         forwarded_count = 0
         duplicates_skipped = 0
         sent_hashes_map: dict[str, list[str]] = state.setdefault("sent_hashes", {})
+        for k, vals in list(sent_hashes_map.items()):
+            sent_hashes_map[k] = [str(h)[:DEDUP_HASH_LEN] for h in vals][-dedup_max:]
         recent_configs: list[dict[str, Any]] = list(stats.get("recent_configs", []))
+
+        source_identities = {
+            _source_key(s): _canonical_channel_id(s.get("username") or s.get("id", ""))
+            for s in sources
+            if _source_key(s)
+        }
+        source_by_identity = {ident: key for key, ident in source_identities.items()}
+
+        dest_contexts: dict[str, dict[str, Any]] = {}
+        send_queues: list[tuple[str, list[FormattedPost]]] = []
 
         for dest in destinations:
             d_key = _dest_key(dest)
@@ -438,7 +484,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 continue
             dest_hashes = sent_hashes_map.setdefault(d_key, [])
             selected, dup_cnt = select_configs_for_destination(
-                all_candidates, dest, dest_hashes
+                all_candidates, dest, dest_hashes, source_identities=source_identities
             )
             duplicates_skipped += dup_cnt
             if not selected:
@@ -460,39 +506,59 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 errors.append(err_msg)
                 continue
 
-            sent_for_dest = 0
-            for idx, post in enumerate(posts):
-                try:
-                    if not dry_run:
-                        await _send_post_with_retry(client, dest_entity, post)
-                        if idx < len(posts) - 1 and delay_sec > 0:
-                            await asyncio.sleep(delay_sec)
+            dest_contexts[d_key] = {
+                "entity": dest_entity,
+                "hashes": dest_hashes,
+                "matching_source_key": source_by_identity.get(_canonical_channel_id(dest_ref)),
+                "sent_configs": 0,
+                "sent_posts": 0,
+                "failed": False,
+            }
+            send_queues.append((d_key, posts))
 
-                    for cfg in post.configs:
-                        dest_hashes.append(cfg.dedup_hash)
-                        sent_for_dest += 1
-                        forwarded_count += 1
-                        recent_configs.insert(
-                            0,
-                            {
-                                "protocol": cfg.protocol,
-                                "host": cfg.host or "",
-                                "port": cfg.port,
-                                "destination": d_key,
-                                "hash": cfg.dedup_hash[:12],
-                                "preview": cfg.cleaned[:180],
-                                "sent_at": utc_now().isoformat(),
-                            },
-                        )
-                except Exception as exc:
-                    err_msg = f"Destination {d_key} send error: {exc}"
-                    print(err_msg)
-                    errors.append(err_msg)
-                    break
+        schedule = interleave_round_robin(send_queues)
+        for idx, (d_key, post) in enumerate(schedule):
+            ctx = dest_contexts[d_key]
+            if ctx["failed"]:
+                continue
+            try:
+                if not dry_run:
+                    sent_msg_id = await _send_post_with_retry(client, ctx["entity"], post)
+                    matching_src = ctx["matching_source_key"]
+                    if matching_src and sent_msg_id and sent_msg_id > cursors.get(matching_src, 0):
+                        cursors[matching_src] = sent_msg_id
+                    if idx < len(schedule) - 1 and delay_sec > 0:
+                        await asyncio.sleep(delay_sec)
 
-            if len(dest_hashes) > dedup_max:
-                sent_hashes_map[d_key] = dest_hashes[-dedup_max:]
-            print(f"Destination {d_key}: forwarded {sent_for_dest} config(s) in {len(posts)} post(s).")
+                ctx["sent_posts"] += 1
+                for cfg in post.configs:
+                    ctx["hashes"].append(cfg.dedup_hash[:DEDUP_HASH_LEN])
+                    ctx["sent_configs"] += 1
+                    forwarded_count += 1
+                    recent_configs.insert(
+                        0,
+                        {
+                            "protocol": cfg.protocol,
+                            "host": cfg.host or "",
+                            "port": cfg.port,
+                            "destination": d_key,
+                            "hash": cfg.dedup_hash[:12],
+                            "preview": cfg.cleaned[:180],
+                            "sent_at": utc_now().isoformat(),
+                        },
+                    )
+            except Exception as exc:
+                err_msg = f"Destination {d_key} send error: {exc}"
+                print(err_msg)
+                errors.append(err_msg)
+                ctx["failed"] = True
+
+        for d_key, ctx in dest_contexts.items():
+            if len(ctx["hashes"]) > dedup_max:
+                sent_hashes_map[d_key] = ctx["hashes"][-dedup_max:]
+            print(
+                f"Destination {d_key}: forwarded {ctx['sent_configs']} config(s) in {ctx['sent_posts']} post(s)."
+            )
     finally:
         await client.disconnect()
 
@@ -530,7 +596,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
         stats["run_history"] = history[:30]
         stats["recent_configs"] = recent_configs[:50]
 
-        save_json(paths.state, state)
+        save_json(paths.state, state, compact=True)
         save_json(paths.stats, stats)
 
     return 1 if (errors and successful_sources == 0 and forwarded_count == 0 and found_count == 0) else 0
