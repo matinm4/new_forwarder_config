@@ -1,13 +1,6 @@
 {
   "sources": [
     {
-      "id": "pele_game",
-      "username": "@pele_game",
-      "title": "کوانتوم کانفیگ",
-      "enabled": false,
-      "notes": "غیرفعال شده چون هم‌زمان کانال مقصد است (در صورت پست دستی دوباره فعال کنید)"
-    },
-    {
       "id": "ZibaNabz",
       "username": "@ZibaNabz",
       "title": "کانفیگ V2ray",
