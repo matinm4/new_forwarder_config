@@ -48,6 +48,13 @@
       "title": "کانفیگ vpn ویتوری نت ملی",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "isubvpn",
+      "username": "@isubvpn",
+      "title": "کانفیگ رایگان و پروکسی | آیسابvpn",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
