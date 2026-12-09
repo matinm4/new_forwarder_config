@@ -69,6 +69,13 @@
       "title": "کانفیگ های رایگان V2RayNG / فیلتر شکن رایگان/کانفیگ MASQUE",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "VPNConnectd",
+      "username": "@VPNConnectd",
+      "title": "𝗩𝗣𝗡𝗖𝗼𝗻𝗻𝗲𝗰𝘁 | اینترنت ازاد",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
