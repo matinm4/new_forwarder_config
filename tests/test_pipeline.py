@@ -1,11 +1,14 @@
+import asyncio
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from forwarder.telegram_worker import (
     DEDUP_HASH_LEN,
+    _fetch_source_messages,
     _normalize_channel_ref,
     interleave_round_robin,
     is_run_due,
@@ -39,6 +42,7 @@ def test_dedup_and_routing_filters():
             "trojan://pass@b.example.com:443#DE",
             None,
             None,
+            1000.0,
         )
     ]
     extracted, invalid = process_extracted_payloads("src1", payloads, ["src1"], True)
@@ -73,7 +77,7 @@ def test_normalize_channel_ref():
 
 
 def test_skip_self_loop_and_match_prefix_hashes():
-    payloads = [("vless://11111111-1111-1111-1111-111111111111@a.example.com:443#NL", None, None)]
+    payloads = [("vless://11111111-1111-1111-1111-111111111111@a.example.com:443#NL", None, None, 100.0)]
     extracted, _ = process_extracted_payloads("pele_game", payloads, ["pele_game"], True)
     full_hash = extracted[0].config.dedup_hash
 
@@ -86,6 +90,53 @@ def test_skip_self_loop_and_match_prefix_hashes():
     # Matches both full legacy 64-char hash and compacted 16-char hash prefix.
     assert select_configs_for_destination(extracted, other_dest, [full_hash])[0] == []
     assert select_configs_for_destination(extracted, other_dest, [full_hash[:DEDUP_HASH_LEN]])[0] == []
+
+    # Fallback resend ignores sent history while still deduplicating within the batch itself.
+    fallback_selected, fb_dups = select_configs_for_destination(
+        extracted + extracted, other_dest, [full_hash], dedup_against_history=False
+    )
+    assert len(fallback_selected) == 1
+    assert fb_dups == 1
+
+
+def test_select_prioritizes_newest_timestamp_across_sources():
+    old_items, _ = process_extracted_payloads(
+        "src_old",
+        [("vless://11111111-1111-1111-1111-111111111111@old.example.com:443#OLD", None, None, 1000.0)],
+        [],
+        True,
+    )
+    new_items, _ = process_extracted_payloads(
+        "src_new",
+        [("vless://22222222-2222-2222-2222-222222222222@new.example.com:443#NEW", None, None, 5000.0)],
+        [],
+        True,
+    )
+    selected, _ = select_configs_for_destination(old_items + new_items, {"id": "dest1"}, [])
+    assert [c.host for c in selected] == ["new.example.com", "old.example.com"]
+
+
+def test_fetch_respects_max_age_hours_and_advances_cursor():
+    now = datetime.now(timezone.utc)
+    fake_msgs = [
+        SimpleNamespace(id=10, date=now - timedelta(hours=72), raw_text="old", message="old", document=None),
+        SimpleNamespace(id=12, date=now - timedelta(hours=2), raw_text="fresh", message="fresh", document=None),
+        SimpleNamespace(id=11, date=now - timedelta(hours=50), raw_text="stale", message="stale", document=None),
+    ]
+
+    class FakeClient:
+        async def get_entity(self, ref):
+            return SimpleNamespace(id=1)
+
+        async def iter_messages(self, entity, **kwargs):
+            for m in fake_msgs:
+                yield m
+
+    payloads, highest_id = asyncio.run(
+        _fetch_source_messages(FakeClient(), {"id": "s1", "username": "@s1"}, None, {}, max_age_hours=48)
+    )
+    assert highest_id == 12
+    assert [p[0] for p in payloads] == ["fresh"]
 
 
 def test_interleave_round_robin():

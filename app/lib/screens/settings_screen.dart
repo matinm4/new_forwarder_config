@@ -21,10 +21,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final TextEditingController _maxPostsDestCtrl = TextEditingController();
   final TextEditingController _delayCtrl = TextEditingController();
   final TextEditingController _dedupMaxCtrl = TextEditingController();
+  final TextEditingController _maxAgeHoursCtrl = TextEditingController();
+  final TextEditingController _fallbackPostsCtrl = TextEditingController();
   late bool _tcpCheck;
   late bool _extractAttachments;
   late bool _removeTelegramFromRemark;
   late bool _replaceEmptyRemarkWithDest;
+  late bool _fallbackResendEnabled;
 
   @override
   void initState() {
@@ -46,10 +49,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _maxPostsDestCtrl.text = '${s.maxPostsPerDestinationRun}';
     _delayCtrl.text = '${s.delayBetweenMessagesSec}';
     _dedupMaxCtrl.text = '${s.dedupMaxEntries}';
+    _maxAgeHoursCtrl.text = '${s.maxMessageAgeHours}';
+    _fallbackPostsCtrl.text = '${s.fallbackResendPosts}';
     _tcpCheck = s.tcpCheckEnabled;
     _extractAttachments = s.extractAttachments;
     _removeTelegramFromRemark = s.removeTelegramFromRemark;
     _replaceEmptyRemarkWithDest = s.replaceEmptyRemarkWithDest;
+    _fallbackResendEnabled = s.fallbackResendEnabled;
   }
 
   @override
@@ -60,6 +66,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _maxPostsDestCtrl.dispose();
     _delayCtrl.dispose();
     _dedupMaxCtrl.dispose();
+    _maxAgeHoursCtrl.dispose();
+    _fallbackPostsCtrl.dispose();
     super.dispose();
   }
 
@@ -203,6 +211,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('ارسال مجدد آخرین کانفیگ‌ها در نبود کانفیگ جدید'),
+                  subtitle: const Text(
+                    'اگر مبداهای یک مقصد کانفیگ جدیدی در بازه مجاز نداشتند، جدیدترین کانفیگ‌های آخر دوباره ارسال شوند.',
+                  ),
+                  value: _fallbackResendEnabled,
+                  onChanged: (v) => setState(() => _fallbackResendEnabled = v),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _maxAgeHoursCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'حداکثر عمر پیام مبدا (ساعت - مثلاً 48 برای دو روز)',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _fallbackPostsCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'تعداد پست ارسال مجدد در حالت نبود کانفیگ جدید',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: _dedupMaxCtrl,
                   keyboardType: TextInputType.number,
@@ -243,9 +279,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       maxMessagesPerSourceRun:
           int.tryParse(_maxMsgPerSourceCtrl.text.trim()) ?? 100,
       maxPostsPerDestinationRun:
-          int.tryParse(_maxPostsDestCtrl.text.trim()) ?? 25,
+          int.tryParse(_maxPostsDestCtrl.text.trim()) ?? 12,
       delayBetweenMessagesSec: double.tryParse(_delayCtrl.text.trim()) ?? 3.0,
-      dedupMaxEntries: int.tryParse(_dedupMaxCtrl.text.trim()) ?? 5000,
+      dedupMaxEntries: int.tryParse(_dedupMaxCtrl.text.trim()) ?? 3000,
+      maxMessageAgeHours: int.tryParse(_maxAgeHoursCtrl.text.trim()) ?? 48,
+      fallbackResendEnabled: _fallbackResendEnabled,
+      fallbackResendPosts: int.tryParse(_fallbackPostsCtrl.text.trim()) ?? 1,
       tcpCheckEnabled: _tcpCheck,
       extractAttachments: _extractAttachments,
       removeTelegramFromRemark: _removeTelegramFromRemark,

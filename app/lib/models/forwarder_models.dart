@@ -180,6 +180,9 @@ class ForwarderSettings {
   final int maxAttachmentSizeKb;
   final bool removeTelegramFromRemark;
   final bool replaceEmptyRemarkWithDest;
+  final int maxMessageAgeHours;
+  final bool fallbackResendEnabled;
+  final int fallbackResendPosts;
 
   const ForwarderSettings({
     required this.enabled,
@@ -195,6 +198,9 @@ class ForwarderSettings {
     required this.maxAttachmentSizeKb,
     required this.removeTelegramFromRemark,
     required this.replaceEmptyRemarkWithDest,
+    required this.maxMessageAgeHours,
+    required this.fallbackResendEnabled,
+    required this.fallbackResendPosts,
   });
 
   factory ForwarderSettings.fromJson(Map<String, dynamic> json) {
@@ -205,10 +211,10 @@ class ForwarderSettings {
       maxMessagesPerSourceRun:
           (json['max_messages_per_source_run'] as num?)?.toInt() ?? 100,
       maxPostsPerDestinationRun:
-          (json['max_posts_per_destination_run'] as num?)?.toInt() ?? 25,
+          (json['max_posts_per_destination_run'] as num?)?.toInt() ?? 12,
       delayBetweenMessagesSec:
           (json['delay_between_messages_sec'] as num?)?.toDouble() ?? 3.0,
-      dedupMaxEntries: (json['dedup_max_entries'] as num?)?.toInt() ?? 5000,
+      dedupMaxEntries: (json['dedup_max_entries'] as num?)?.toInt() ?? 3000,
       tcpCheckEnabled: json['tcp_check_enabled'] as bool? ?? false,
       tcpCheckTimeoutSec:
           (json['tcp_check_timeout_sec'] as num?)?.toDouble() ?? 2.5,
@@ -219,6 +225,12 @@ class ForwarderSettings {
           json['remove_telegram_from_remark'] as bool? ?? true,
       replaceEmptyRemarkWithDest:
           json['replace_empty_remark_with_dest'] as bool? ?? false,
+      maxMessageAgeHours:
+          (json['max_message_age_hours'] as num?)?.toInt() ?? 48,
+      fallbackResendEnabled:
+          json['fallback_resend_enabled'] as bool? ?? true,
+      fallbackResendPosts:
+          (json['fallback_resend_posts'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -230,6 +242,9 @@ class ForwarderSettings {
         'max_posts_per_destination_run': maxPostsPerDestinationRun,
         'delay_between_messages_sec': delayBetweenMessagesSec,
         'dedup_max_entries': dedupMaxEntries,
+        'max_message_age_hours': maxMessageAgeHours,
+        'fallback_resend_enabled': fallbackResendEnabled,
+        'fallback_resend_posts': fallbackResendPosts,
         'tcp_check_enabled': tcpCheckEnabled,
         'tcp_check_timeout_sec': tcpCheckTimeoutSec,
         'extract_attachments': extractAttachments,
@@ -252,6 +267,9 @@ class ForwarderSettings {
     int? maxAttachmentSizeKb,
     bool? removeTelegramFromRemark,
     bool? replaceEmptyRemarkWithDest,
+    int? maxMessageAgeHours,
+    bool? fallbackResendEnabled,
+    int? fallbackResendPosts,
   }) {
     return ForwarderSettings(
       enabled: enabled ?? this.enabled,
@@ -272,6 +290,10 @@ class ForwarderSettings {
           removeTelegramFromRemark ?? this.removeTelegramFromRemark,
       replaceEmptyRemarkWithDest:
           replaceEmptyRemarkWithDest ?? this.replaceEmptyRemarkWithDest,
+      maxMessageAgeHours: maxMessageAgeHours ?? this.maxMessageAgeHours,
+      fallbackResendEnabled:
+          fallbackResendEnabled ?? this.fallbackResendEnabled,
+      fallbackResendPosts: fallbackResendPosts ?? this.fallbackResendPosts,
     );
   }
 }

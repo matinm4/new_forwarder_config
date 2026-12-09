@@ -10,19 +10,19 @@
       "source_ids": [],
       "configs_per_message": 20,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@HyperConfigPro"
     },
     {
       "id": "pele_game",
       "username": "@pele_game",
       "title": "کوانتوم کانفیگ",
       "enabled": true,
-      "footer_text": "🔥 امیدوارم از کانفیگ لذت ببری!\n\n❤️ اگه وصل شد، با یه ❤️ بهمون انرژی بده.\n\n📲 دوستات رو هم به پله گیم دکانفیگ عوت کن!\n\n🎮 @pele_game",
+      "footer_text": "🔥 امیدوارم از کانفیگ لذت ببری!\n\n❤️ اگه وصل شد، با یه ❤️ بهمون انرژی بده.\n\n📲 دوستات رو هم به پله گیم کانفیگ دعوت کن!\n\n🎮 @pele_game",
       "allowed_protocols": [],
       "source_ids": [],
       "configs_per_message": 25,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@pele_game"
     },
     {
       "id": "IRAN NET VPN",
@@ -34,7 +34,7 @@
       "source_ids": [],
       "configs_per_message": 50,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@irannetvpn"
     },
     {
       "id": "TunnelFlow",
@@ -44,9 +44,9 @@
       "footer_text": "❤️ امیدواریم همیشه اتصال پایداری داشته باشی!\n\n🔗 کانفیگ‌های بیشتر:\n@TunnelFlow",
       "allowed_protocols": [],
       "source_ids": [],
-      "configs_per_message": 5,
+      "configs_per_message": 10,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@TunnelFlow"
     },
     {
       "id": "V2RayDailyX",
@@ -56,9 +56,9 @@
       "footer_text": "━━━━━━━━━━━━━━━━\n⚡ اتصال آزاد، بدون مرز 🌐\n\n📌 کانفیگ‌های رایگان V2Ray\n🔄 به‌روزرسانی روزانه\n\n📡 @V2RayDailyX\n━━━━━━━━━━━━━━━━",
       "allowed_protocols": [],
       "source_ids": [],
-      "configs_per_message": 5,
+      "configs_per_message": 10,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@V2RayDailyX"
     },
     {
       "id": "V2RayStationX",
@@ -68,9 +68,9 @@
       "footer_text": "━━━━━━━━━━━━━━━━━━\n🚀 ایستگاه اتصال آزاد 🌐\n\n⚡ کانفیگ‌های رایگان V2Ray\n🔄 کانفیگ‌های جدید و به‌روز\n\n❤️ همراه شما برای اتصالی بهتر\n\n📡 @V2RayStationX\n━━━━━━━━━━━━━━━━━━",
       "allowed_protocols": [],
       "source_ids": [],
-      "configs_per_message": 5,
+      "configs_per_message": 10,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@V2RayStationX"
     },
     {
       "id": "StormNodeVPN",
@@ -80,9 +80,9 @@
       "footer_text": "━━━━━━━━━━━━━━━━━━\n⛈️ قدرت اتصال، فراتر از محدودیت‌ها!\n\n⚡ کانفیگ‌های رایگان V2Ray\n🔄 دسترسی به کانفیگ‌های جدید\n\n🌐 همیشه همراه شما برای اتصالی بهتر\n\n📡 @StormNodeVPN\n━━━━━━━━━━━━━━━━━━",
       "allowed_protocols": [],
       "source_ids": [],
-      "configs_per_message": 5,
+      "configs_per_message": 10,
       "wrap_in_code_block": true,
-      "remark_suffix": ""
+      "remark_suffix": "@StormNodeVPN"
     }
   ]
 }

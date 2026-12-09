@@ -31,10 +31,11 @@ MAX_FLOOD_WAIT_SEC = 300
 
 @dataclass
 class SourcedConfig:
-    """Cleaned config tagged with the source channel it came from."""
+    """Cleaned config tagged with the source channel and message timestamp it came from."""
 
     source_id: str
     config: CleanedConfig
+    msg_timestamp: float = 0.0
 
 
 def utc_now() -> datetime:
@@ -94,6 +95,23 @@ def _canonical_channel_id(raw_ref: str | int) -> str:
     return str(_normalize_channel_ref(raw_ref)).strip().lstrip("@").lower()
 
 
+def _dest_identities(destination: dict[str, Any]) -> set[str]:
+    return {
+        _canonical_channel_id(v)
+        for v in (destination.get("id", ""), destination.get("username", ""))
+        if str(v).strip()
+    }
+
+
+def _msg_epoch(msg: Any) -> float:
+    dt = getattr(msg, "date", None)
+    if dt is None:
+        return 0.0
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
 def _source_key(source: dict[str, Any]) -> str:
     return str(source.get("id") or source.get("username") or "").strip()
 
@@ -134,14 +152,14 @@ async def _iter_source_messages(
     initial_limit: int,
     max_per_run: int,
 ) -> list[Any]:
-    # Always pull the newest messages so high-volume channels don't fall behind on stale configs.
+    # Pull and return newest messages first so fresh configs always take priority over older ones.
     kwargs: dict[str, Any] = (
         {"min_id": cursor, "limit": max_per_run}
         if cursor and cursor > 0
         else {"limit": initial_limit}
     )
     messages = [msg async for msg in client.iter_messages(entity, **kwargs)]
-    messages.sort(key=lambda m: m.id)
+    messages.sort(key=lambda m: (_msg_epoch(m), m.id), reverse=True)
     return messages
 
 
@@ -150,8 +168,9 @@ async def _fetch_source_messages(
     source: dict[str, Any],
     cursor: int | None,
     settings: dict[str, Any],
-) -> tuple[list[tuple[str, bytes | None, str | None]], int | None]:
-    """Fetch new messages (text + optional attachment) after `cursor` for one source channel."""
+    max_age_hours: float | None = None,
+) -> tuple[list[tuple[str, bytes | None, str | None, float]], int | None]:
+    """Fetch newest messages (text + optional attachment) after `cursor`, skipping entries older than `max_age_hours`."""
     ref = _normalize_channel_ref(source.get("username") or source.get("id", ""))
     entity = await client.get_entity(ref)
 
@@ -159,6 +178,11 @@ async def _fetch_source_messages(
     max_per_run = max(1, int(settings.get("max_messages_per_source_run", 100)))
     extract_attachments = bool(settings.get("extract_attachments", True))
     max_att_bytes = max(1, int(settings.get("max_attachment_size_kb", 512))) * 1024
+    cutoff_ts = (
+        utc_now().timestamp() - (max_age_hours * 3600.0)
+        if max_age_hours is not None and max_age_hours > 0
+        else None
+    )
 
     try:
         messages = await _iter_source_messages(
@@ -170,12 +194,16 @@ async def _fetch_source_messages(
             f"Entity details: {entity_info}"
         )
 
-    payloads: list[tuple[str, bytes | None, str | None]] = []
+    payloads: list[tuple[str, bytes | None, str | None, float]] = []
     highest_id = cursor
 
     for msg in messages:
         if highest_id is None or msg.id > highest_id:
             highest_id = msg.id
+
+        msg_ts = _msg_epoch(msg)
+        if cutoff_ts is not None and 0 < msg_ts < cutoff_ts:
+            break
 
         text = msg.raw_text or msg.message or ""
         att_bytes: bytes | None = None
@@ -196,7 +224,7 @@ async def _fetch_source_messages(
                 att_name = file_name
 
         if text or att_bytes:
-            payloads.append((text, att_bytes, att_name))
+            payloads.append((text, att_bytes, att_name, msg_ts))
 
     return payloads, highest_id
 
@@ -277,7 +305,7 @@ def interleave_round_robin(queues: list[tuple[Any, list[Any]]]) -> list[tuple[An
 
 def process_extracted_payloads(
     source_id: str,
-    payloads: list[tuple[str, bytes | None, str | None]],
+    payloads: list[tuple[str, bytes | None, str | None, float]],
     source_tokens: list[str],
     remove_telegram_from_remark: bool,
 ) -> tuple[list[SourcedConfig], int]:
@@ -285,7 +313,7 @@ def process_extracted_payloads(
     cleaned_items: list[SourcedConfig] = []
     invalid_count = 0
 
-    for text, att_bytes, _att_name in payloads:
+    for text, att_bytes, _att_name, msg_ts in payloads:
         combined_texts = [text] if text else []
         if att_bytes:
             try:
@@ -303,7 +331,9 @@ def process_extracted_payloads(
                 if cleaned is None:
                     invalid_count += 1
                     continue
-                cleaned_items.append(SourcedConfig(source_id=source_id, config=cleaned))
+                cleaned_items.append(
+                    SourcedConfig(source_id=source_id, config=cleaned, msg_timestamp=msg_ts)
+                )
 
     return cleaned_items, invalid_count
 
@@ -313,13 +343,10 @@ def select_configs_for_destination(
     destination: dict[str, Any],
     sent_hashes: list[str],
     source_identities: dict[str, str] | None = None,
+    dedup_against_history: bool = True,
 ) -> tuple[list[CleanedConfig], int]:
-    """Pure helper: skip self-loops, filter by source/protocol, and deduplicate using normalized prefixes."""
-    dest_identities = {
-        _canonical_channel_id(v)
-        for v in (destination.get("id", ""), destination.get("username", ""))
-        if str(v).strip()
-    }
+    """Pure helper: prioritize newest configs, skip self-loops, filter by source/protocol, and deduplicate."""
+    dest_idents = _dest_identities(destination)
     allowed_sources = {
         str(s).strip() for s in (destination.get("source_ids") or []) if str(s).strip()
     }
@@ -329,17 +356,18 @@ def select_configs_for_destination(
         if str(p).strip()
     }
 
-    seen = {h[:DEDUP_HASH_LEN] for h in sent_hashes}
+    seen = {h[:DEDUP_HASH_LEN] for h in sent_hashes} if dedup_against_history else set()
+    ordered = sorted(candidates, key=lambda c: c.msg_timestamp, reverse=True)
     selected: list[CleanedConfig] = []
     duplicates_skipped = 0
 
-    for item in candidates:
+    for item in ordered:
         src_ident = (
             source_identities.get(item.source_id)
             if source_identities
             else None
         ) or _canonical_channel_id(item.source_id)
-        if src_ident in dest_identities:
+        if src_ident in dest_idents:
             continue
         if allowed_sources and item.source_id not in allowed_sources:
             continue
@@ -402,12 +430,18 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
 
     remove_tg = bool(settings.get("remove_telegram_from_remark", True))
     replace_empty_remark = bool(settings.get("replace_empty_remark_with_dest", False))
-    dedup_max = max(100, int(settings.get("dedup_max_entries", 5000)))
-    max_posts_dest = max(1, int(settings.get("max_posts_per_destination_run", 25)))
+    dedup_max = max(100, int(settings.get("dedup_max_entries", 3000)))
+    max_posts_dest = max(1, int(settings.get("max_posts_per_destination_run", 12)))
+    max_age_hours = max(0, int(settings.get("max_message_age_hours", 48)))
+    fallback_resend_enabled = bool(settings.get("fallback_resend_enabled", True))
+    fallback_resend_posts = max(1, int(settings.get("fallback_resend_posts", 1)))
+    tcp_enabled = bool(settings.get("tcp_check_enabled", False))
+    tcp_timeout = float(settings.get("tcp_check_timeout_sec", 2.5))
     delay_sec = max(0.0, float(settings.get("delay_between_messages_sec", 3.0)))
 
     all_candidates: list[SourcedConfig] = []
     invalid_or_offline = 0
+    failed_sources: set[str] = set()
 
     client = TelegramClient(StringSession(session_str), api_id, api_hash)
     await client.connect()
@@ -423,7 +457,11 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 continue
             try:
                 payloads, highest_id = await _fetch_source_messages(
-                    client, source, cursors.get(s_key), settings
+                    client,
+                    source,
+                    cursors.get(s_key),
+                    settings,
+                    max_age_hours=max_age_hours or None,
                 )
                 successful_sources += 1
                 if highest_id is not None and not dry_run:
@@ -438,9 +476,10 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 invalid_or_offline += invalid_cnt
                 all_candidates.extend(extracted_items)
                 print(
-                    f"Source {s_key}: fetched {len(payloads)} new message(s), extracted {len(extracted_items)} config(s)."
+                    f"Source {s_key}: fetched {len(payloads)} new message(s) within {max_age_hours or 'all'}h, extracted {len(extracted_items)} config(s)."
                 )
             except ChannelPrivateError as exc:
+                failed_sources.add(s_key)
                 cause = f" [{exc.__cause__}]" if exc.__cause__ else ""
                 err_msg = (
                     f"Source {s_key} error: Telegram API returned CHANNEL_PRIVATE{cause}. "
@@ -450,13 +489,13 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 print(err_msg)
                 errors.append(err_msg)
             except Exception as exc:
+                failed_sources.add(s_key)
                 err_msg = f"Source {s_key} error: {exc}"
                 print(err_msg)
                 errors.append(err_msg)
 
-        if bool(settings.get("tcp_check_enabled", False)) and all_candidates:
-            timeout = float(settings.get("tcp_check_timeout_sec", 2.5))
-            all_candidates, failed_cnt = await _filter_tcp_reachable(all_candidates, timeout)
+        if tcp_enabled and all_candidates:
+            all_candidates, failed_cnt = await _filter_tcp_reachable(all_candidates, tcp_timeout)
             invalid_or_offline += failed_cnt
             print(f"TCP check: {len(all_candidates)} reachable, {failed_cnt} unreachable skipped.")
 
@@ -468,12 +507,45 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
             sent_hashes_map[k] = [str(h)[:DEDUP_HASH_LEN] for h in vals][-dedup_max:]
         recent_configs: list[dict[str, Any]] = list(stats.get("recent_configs", []))
 
+        source_map = {_source_key(s): s for s in sources if _source_key(s)}
         source_identities = {
-            _source_key(s): _canonical_channel_id(s.get("username") or s.get("id", ""))
-            for s in sources
-            if _source_key(s)
+            key: _canonical_channel_id(s.get("username") or s.get("id", ""))
+            for key, s in source_map.items()
         }
         source_by_identity = {ident: key for key, ident in source_identities.items()}
+        fallback_cache: dict[str, list[SourcedConfig]] = {}
+
+        async def load_fallback_configs(source_keys: list[str]) -> list[SourcedConfig]:
+            pool: list[SourcedConfig] = []
+            for s_key in source_keys:
+                if s_key not in fallback_cache:
+                    src = source_map.get(s_key)
+                    if not src or s_key in failed_sources:
+                        fallback_cache[s_key] = []
+                    else:
+                        try:
+                            age_limits = [max_age_hours, None] if max_age_hours > 0 else [None]
+                            items: list[SourcedConfig] = []
+                            for age_limit in age_limits:
+                                fb_payloads, _ = await _fetch_source_messages(
+                                    client, src, cursor=None, settings=settings, max_age_hours=age_limit
+                                )
+                                items, _ = process_extracted_payloads(
+                                    source_id=s_key,
+                                    payloads=fb_payloads,
+                                    source_tokens=_collect_source_tokens(src),
+                                    remove_telegram_from_remark=remove_tg,
+                                )
+                                if items:
+                                    break
+                            if tcp_enabled and items:
+                                items, _ = await _filter_tcp_reachable(items, tcp_timeout)
+                            fallback_cache[s_key] = items
+                        except Exception as exc:
+                            print(f"Source {s_key} fallback fetch error: {exc}")
+                            fallback_cache[s_key] = []
+                pool.extend(fallback_cache[s_key])
+            return pool
 
         dest_contexts: dict[str, dict[str, Any]] = {}
         send_queues: list[tuple[str, list[FormattedPost]]] = []
@@ -487,6 +559,34 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 all_candidates, dest, dest_hashes, source_identities=source_identities
             )
             duplicates_skipped += dup_cnt
+            post_limit = max_posts_dest
+
+            if not selected and fallback_resend_enabled:
+                allowed_srcs = {
+                    str(s).strip() for s in (dest.get("source_ids") or []) if str(s).strip()
+                }
+                dest_idents = _dest_identities(dest)
+                eligible_keys = [
+                    k
+                    for k in source_map
+                    if source_identities[k] not in dest_idents
+                    and (not allowed_srcs or k in allowed_srcs)
+                ]
+                fb_pool = await load_fallback_configs(eligible_keys)
+                selected, _ = select_configs_for_destination(
+                    fb_pool,
+                    dest,
+                    [],
+                    source_identities=source_identities,
+                    dedup_against_history=False,
+                )
+                post_limit = fallback_resend_posts
+                if selected:
+                    print(
+                        f"Destination {d_key}: 0 new unique configs ({dup_cnt} duplicates skipped); "
+                        f"resending latest configs (up to {fallback_resend_posts} fallback post(s))."
+                    )
+
             if not selected:
                 print(f"Destination {d_key}: 0 new unique configs ({dup_cnt} duplicates skipped).")
                 continue
@@ -495,7 +595,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
                 selected,
                 dest,
                 replace_empty_remark_with_dest=replace_empty_remark,
-            )[:max_posts_dest]
+            )[:post_limit]
 
             try:
                 dest_ref = _normalize_channel_ref(dest.get("username") or dest.get("id", ""))
@@ -509,6 +609,7 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
             dest_contexts[d_key] = {
                 "entity": dest_entity,
                 "hashes": dest_hashes,
+                "hash_set": set(dest_hashes),
                 "matching_source_key": source_by_identity.get(_canonical_channel_id(dest_ref)),
                 "sent_configs": 0,
                 "sent_posts": 0,
@@ -532,7 +633,10 @@ async def run_forwarder(repo_root: Path, force: bool = False, dry_run: bool = Fa
 
                 ctx["sent_posts"] += 1
                 for cfg in post.configs:
-                    ctx["hashes"].append(cfg.dedup_hash[:DEDUP_HASH_LEN])
+                    short_hash = cfg.dedup_hash[:DEDUP_HASH_LEN]
+                    if short_hash not in ctx["hash_set"]:
+                        ctx["hashes"].append(short_hash)
+                        ctx["hash_set"].add(short_hash)
                     ctx["sent_configs"] += 1
                     forwarded_count += 1
                     recent_configs.insert(
