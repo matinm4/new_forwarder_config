@@ -62,6 +62,13 @@
       "title": "V2ray Config Free ویتوری کانفیگ رایگان سرور کد وی توری",
       "enabled": true,
       "notes": ""
+    },
+    {
+      "id": "ConfigV2rayNG",
+      "username": "@ConfigV2rayNG",
+      "title": "کانفیگ های رایگان V2RayNG / فیلتر شکن رایگان/کانفیگ MASQUE",
+      "enabled": true,
+      "notes": ""
     }
   ]
 }
