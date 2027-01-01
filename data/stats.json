@@ -1,19 +1,29 @@
 {
-  "total_found": 62494,
-  "total_forwarded": 70693,
-  "total_duplicates_skipped": 209967,
-  "total_invalid_or_offline_skipped": 495,
+  "total_found": 63494,
+  "total_forwarded": 71689,
+  "total_duplicates_skipped": 213340,
+  "total_invalid_or_offline_skipped": 498,
   "last_run": {
-    "started_at": "2027-01-01T17:33:50.431251+00:00",
-    "finished_at": "2027-01-01T17:38:31.861822+00:00",
+    "started_at": "2027-01-01T23:49:10.280724+00:00",
+    "finished_at": "2027-01-01T23:53:46.857661+00:00",
     "status": "success",
-    "reason": "Interval elapsed (9.05h >= 3h)",
-    "found_count": 737,
-    "forwarded_count": 1001,
-    "duplicates_skipped": 2399,
+    "reason": "Interval elapsed (6.26h >= 3h)",
+    "found_count": 1000,
+    "forwarded_count": 996,
+    "duplicates_skipped": 3373,
     "errors": []
   },
   "run_history": [
+    {
+      "started_at": "2027-01-01T23:49:10.280724+00:00",
+      "finished_at": "2027-01-01T23:53:46.857661+00:00",
+      "status": "success",
+      "reason": "Interval elapsed (6.26h >= 3h)",
+      "found_count": 1000,
+      "forwarded_count": 996,
+      "duplicates_skipped": 3373,
+      "errors": []
+    },
     {
       "started_at": "2027-01-01T17:33:50.431251+00:00",
       "finished_at": "2027-01-01T17:38:31.861822+00:00",
@@ -303,468 +313,458 @@
       "forwarded_count": 965,
       "duplicates_skipped": 1746,
       "errors": []
-    },
-    {
-      "started_at": "2026-12-24T18:53:35.063509+00:00",
-      "finished_at": "2026-12-24T18:58:12.748371+00:00",
-      "status": "success",
-      "reason": "Interval elapsed (7.24h >= 3h)",
-      "found_count": 863,
-      "forwarded_count": 991,
-      "duplicates_skipped": 3448,
-      "errors": []
     }
   ],
   "recent_configs": [
     {
       "protocol": "ss",
-      "host": "216.106.178.242",
+      "host": "169.197.142.122",
       "port": 19999,
       "destination": "StormNodeVPN",
-      "hash": "ac0bfa5d630c",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.242:19999",
-      "sent_at": "2027-01-01T17:38:31.861293+00:00"
-    },
-    {
-      "protocol": "ss",
-      "host": "216.106.182.239",
-      "port": 19999,
-      "destination": "StormNodeVPN",
-      "hash": "d4e2ec43ae23",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.182.239:19999",
-      "sent_at": "2027-01-01T17:38:31.861291+00:00"
+      "hash": "ebde89c22d2d",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.122:19999",
+      "sent_at": "2027-01-01T23:53:46.856740+00:00"
     },
     {
       "protocol": "vless",
-      "host": "16.60.2.144",
-      "port": 22222,
+      "host": "cache.loyalsmile.net",
+      "port": 2053,
       "destination": "StormNodeVPN",
-      "hash": "4660ea3147be",
-      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@16.60.2.144:22222?encryption=none&security=none&type=tcp#(S101)%F0%9F%87%AC%F0%9F%87%A7",
-      "sent_at": "2027-01-01T17:38:31.861288+00:00"
-    },
-    {
-      "protocol": "vmess",
-      "host": "ca.vpn.guardxvpn.com",
-      "port": 22000,
-      "destination": "StormNodeVPN",
-      "hash": "5a69a659e784",
-      "preview": "vmess://eyJ2IjoiMiIsInBzIjoiIiwiYWRkIjoiY2EudnBuLmd1YXJkeHZwbi5jb20iLCJwb3J0IjoyMjAwMCwiaWQiOiJjMTc0MjU0Ny1iNDc5LTRhZjItYjAzNy1hZjc3NTY3MzRjYTMiLCJhaWQiOjAsInNjeSI6ImF1dG8iLCJuZXQi",
-      "sent_at": "2027-01-01T17:38:31.861285+00:00"
+      "hash": "3e5afc6b3fc5",
+      "preview": "vless://cb5a2b85-eef0-4c67-937f-cf2ed7960720@cache.loyalsmile.net:2053?path=%2Fcache&security=tls&encryption=none&insecure=0&host=cache.loyalsmile.net&fp=chrome&type=ws&allowInsecu",
+      "sent_at": "2027-01-01T23:53:46.856735+00:00"
     },
     {
       "protocol": "vless",
-      "host": "qhtolptr.floxto.ir",
-      "port": 1188,
-      "destination": "StormNodeVPN",
-      "hash": "e86b5371febf",
-      "preview": "vless://c1ff5535-c417-4f8d-8baa-838a8a0d2e0e@qhtolptr.floxto.ir:1188?security=reality&encryption=none&pbk=1zjO77z1fIexfoQxk9WEdpQmbfJ-BnrYl9aDjlBKu0o&host=www.yahoo.com&headerType=",
-      "sent_at": "2027-01-01T17:38:31.861282+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "146.75.117.242",
+      "host": "154.44.15.208",
       "port": 443,
       "destination": "StormNodeVPN",
-      "hash": "4ae9bd77a91f",
-      "preview": "vless://c9c52e8d-1866-4dee-8f54-fa8c625c3ac1@146.75.117.242:443?path=%2Fws&security=tls&encryption=none&insecure=0&host=barbered-mattocks.video-streams.org&fp=firefox&type=ws&allow",
-      "sent_at": "2027-01-01T17:38:31.861279+00:00"
+      "hash": "e703276f576b",
+      "preview": "vless://db78b498-f9c7-4190-a895-21a3197723b4@154.44.15.208:443?security=reality&encryption=none&pbk=Zy4W-dPKKCHqmJaeUle4eS6WaZnomDmBG7oWM7HvQhw&headerType=none&fp=chrome&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:46.856731+00:00"
     },
     {
       "protocol": "vless",
-      "host": "xray2-direct-mci1-fs-ce.freesocks.work",
+      "host": "fi.ultimatesvc.net",
+      "port": 2083,
+      "destination": "StormNodeVPN",
+      "hash": "b01dd82b3a9e",
+      "preview": "vless://d94fec81-4f2c-409f-99a2-e06f5f54a10a@fi.ultimatesvc.net:2083?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.aNZjFw01gMWHMkUljE71a2vnwjASpvMa0iBB19gCrTg&ins",
+      "sent_at": "2027-01-01T23:53:46.856727+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "20.164.204.142",
       "port": 443,
       "destination": "StormNodeVPN",
-      "hash": "66eb1e635a27",
-      "preview": "vless://b58525f3-343d-4c9e-81ef-041f45f2850c@xray2-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=",
-      "sent_at": "2027-01-01T17:38:31.861275+00:00"
+      "hash": "0278dbd00c78",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5Z1BoZ3hualpXWlBCNnR5@20.164.204.142:443",
+      "sent_at": "2027-01-01T23:53:46.856724+00:00"
     },
     {
-      "protocol": "vless",
-      "host": "a7.memqexa.ir",
-      "port": 2087,
+      "protocol": "ss",
+      "host": "169.197.142.83",
+      "port": 19999,
       "destination": "StormNodeVPN",
-      "hash": "61c92d001b5b",
-      "preview": "vless://f5616c20-1239-44f2-548d-11c2626f73e5@a7.memqexa.ir:2087?mode=auto&pcs=53cc1fbfe99f0f407a9f7438bc1194f1eb6f1118d944e8c896754344f75b9a09&path=%2FBetForward&security=tls&encry",
-      "sent_at": "2027-01-01T17:38:31.861272+00:00"
+      "hash": "22bf7106862c",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.83:19999",
+      "sent_at": "2027-01-01T23:53:46.856720+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.84",
+      "port": 19999,
+      "destination": "StormNodeVPN",
+      "hash": "b7c76d120a20",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.84:19999",
+      "sent_at": "2027-01-01T23:53:46.856716+00:00"
     },
     {
       "protocol": "vless",
-      "host": "ghosts-spasm.quick-cdn.net",
+      "host": "adheres-scruple.quick-cdn.net",
       "port": 443,
       "destination": "StormNodeVPN",
-      "hash": "65ac0884fdcb",
-      "preview": "vless://73dbe1e5-35fd-4189-836a-dd8c453752db@ghosts-spasm.quick-cdn.net:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=ghosts-spasm.quick-cdn.net&fp=ch",
-      "sent_at": "2027-01-01T17:38:31.861270+00:00"
+      "hash": "bb61d6f378ec",
+      "preview": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@adheres-scruple.quick-cdn.net:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=adheres-scruple.quick-cdn.net",
+      "sent_at": "2027-01-01T23:53:46.856712+00:00"
     },
     {
-      "protocol": "vless",
-      "host": "grimness-backlogs.cdn-content.com",
-      "port": 443,
+      "protocol": "ss",
+      "host": "216.106.178.219",
+      "port": 19999,
       "destination": "StormNodeVPN",
-      "hash": "693045077480",
-      "preview": "vless://fa64d235-2e46-4aa9-b1ce-d135f9ce3afa@grimness-backlogs.cdn-content.com:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=grimness-backlogs.cdn-con",
-      "sent_at": "2027-01-01T17:38:31.861261+00:00"
+      "hash": "a9d58e6f9c5b",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.219:19999",
+      "sent_at": "2027-01-01T23:53:46.856708+00:00"
     },
     {
       "protocol": "ss",
-      "host": "142.202.49.107",
+      "host": "45.89.173.234",
+      "port": 19999,
+      "destination": "StormNodeVPN",
+      "hash": "ffb8a59edd4e",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.89.173.234:19999",
+      "sent_at": "2027-01-01T23:53:46.856698+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.122",
       "port": 19999,
       "destination": "V2RayStationX",
-      "hash": "16b117af32b8",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@142.202.49.107:19999",
-      "sent_at": "2027-01-01T17:38:31.625105+00:00"
+      "hash": "ebde89c22d2d",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.122:19999",
+      "sent_at": "2027-01-01T23:53:46.614592+00:00"
     },
     {
-      "protocol": "ss",
-      "host": "54.171.74.179",
+      "protocol": "vless",
+      "host": "cache.loyalsmile.net",
+      "port": 2053,
+      "destination": "V2RayStationX",
+      "hash": "3e5afc6b3fc5",
+      "preview": "vless://cb5a2b85-eef0-4c67-937f-cf2ed7960720@cache.loyalsmile.net:2053?path=%2Fcache&security=tls&encryption=none&insecure=0&host=cache.loyalsmile.net&fp=chrome&type=ws&allowInsecu",
+      "sent_at": "2027-01-01T23:53:46.614587+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "154.44.15.208",
       "port": 443,
       "destination": "V2RayStationX",
-      "hash": "2f26b1140ce4",
-      "preview": "ss://2022-blake3-chacha20-poly1305:WMSC2Nq0GUL1TuMM%2B548SQOxkX3l%2F2fvTSdihjaemJA%3D@54.171.74.179:443",
-      "sent_at": "2027-01-01T17:38:31.625102+00:00"
+      "hash": "e703276f576b",
+      "preview": "vless://db78b498-f9c7-4190-a895-21a3197723b4@154.44.15.208:443?security=reality&encryption=none&pbk=Zy4W-dPKKCHqmJaeUle4eS6WaZnomDmBG7oWM7HvQhw&headerType=none&fp=chrome&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:46.614583+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "fi.ultimatesvc.net",
+      "port": 2083,
+      "destination": "V2RayStationX",
+      "hash": "b01dd82b3a9e",
+      "preview": "vless://d94fec81-4f2c-409f-99a2-e06f5f54a10a@fi.ultimatesvc.net:2083?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.aNZjFw01gMWHMkUljE71a2vnwjASpvMa0iBB19gCrTg&ins",
+      "sent_at": "2027-01-01T23:53:46.614578+00:00"
     },
     {
       "protocol": "ss",
-      "host": "216.106.178.242",
-      "port": 19999,
-      "destination": "V2RayStationX",
-      "hash": "ac0bfa5d630c",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.242:19999",
-      "sent_at": "2027-01-01T17:38:31.625099+00:00"
-    },
-    {
-      "protocol": "ss",
-      "host": "216.106.182.239",
-      "port": 19999,
-      "destination": "V2RayStationX",
-      "hash": "d4e2ec43ae23",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.182.239:19999",
-      "sent_at": "2027-01-01T17:38:31.625096+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "16.60.2.144",
-      "port": 22222,
-      "destination": "V2RayStationX",
-      "hash": "4660ea3147be",
-      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@16.60.2.144:22222?encryption=none&security=none&type=tcp#(S101)%F0%9F%87%AC%F0%9F%87%A7",
-      "sent_at": "2027-01-01T17:38:31.625093+00:00"
-    },
-    {
-      "protocol": "vmess",
-      "host": "ca.vpn.guardxvpn.com",
-      "port": 22000,
-      "destination": "V2RayStationX",
-      "hash": "5a69a659e784",
-      "preview": "vmess://eyJ2IjoiMiIsInBzIjoiIiwiYWRkIjoiY2EudnBuLmd1YXJkeHZwbi5jb20iLCJwb3J0IjoyMjAwMCwiaWQiOiJjMTc0MjU0Ny1iNDc5LTRhZjItYjAzNy1hZjc3NTY3MzRjYTMiLCJhaWQiOjAsInNjeSI6ImF1dG8iLCJuZXQi",
-      "sent_at": "2027-01-01T17:38:31.625090+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "qhtolptr.floxto.ir",
-      "port": 1188,
-      "destination": "V2RayStationX",
-      "hash": "e86b5371febf",
-      "preview": "vless://c1ff5535-c417-4f8d-8baa-838a8a0d2e0e@qhtolptr.floxto.ir:1188?security=reality&encryption=none&pbk=1zjO77z1fIexfoQxk9WEdpQmbfJ-BnrYl9aDjlBKu0o&host=www.yahoo.com&headerType=",
-      "sent_at": "2027-01-01T17:38:31.625086+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "146.75.117.242",
+      "host": "20.164.204.142",
       "port": 443,
       "destination": "V2RayStationX",
-      "hash": "4ae9bd77a91f",
-      "preview": "vless://c9c52e8d-1866-4dee-8f54-fa8c625c3ac1@146.75.117.242:443?path=%2Fws&security=tls&encryption=none&insecure=0&host=barbered-mattocks.video-streams.org&fp=firefox&type=ws&allow",
-      "sent_at": "2027-01-01T17:38:31.625083+00:00"
+      "hash": "0278dbd00c78",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5Z1BoZ3hualpXWlBCNnR5@20.164.204.142:443",
+      "sent_at": "2027-01-01T23:53:46.614574+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.83",
+      "port": 19999,
+      "destination": "V2RayStationX",
+      "hash": "22bf7106862c",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.83:19999",
+      "sent_at": "2027-01-01T23:53:46.614569+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.84",
+      "port": 19999,
+      "destination": "V2RayStationX",
+      "hash": "b7c76d120a20",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.84:19999",
+      "sent_at": "2027-01-01T23:53:46.614565+00:00"
     },
     {
       "protocol": "vless",
-      "host": "xray2-direct-mci1-fs-ce.freesocks.work",
+      "host": "adheres-scruple.quick-cdn.net",
       "port": 443,
       "destination": "V2RayStationX",
-      "hash": "66eb1e635a27",
-      "preview": "vless://b58525f3-343d-4c9e-81ef-041f45f2850c@xray2-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=",
-      "sent_at": "2027-01-01T17:38:31.625079+00:00"
+      "hash": "bb61d6f378ec",
+      "preview": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@adheres-scruple.quick-cdn.net:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=adheres-scruple.quick-cdn.net",
+      "sent_at": "2027-01-01T23:53:46.614559+00:00"
     },
     {
-      "protocol": "vless",
-      "host": "a7.memqexa.ir",
-      "port": 2087,
+      "protocol": "ss",
+      "host": "216.106.178.219",
+      "port": 19999,
       "destination": "V2RayStationX",
-      "hash": "61c92d001b5b",
-      "preview": "vless://f5616c20-1239-44f2-548d-11c2626f73e5@a7.memqexa.ir:2087?mode=auto&pcs=53cc1fbfe99f0f407a9f7438bc1194f1eb6f1118d944e8c896754344f75b9a09&path=%2FBetForward&security=tls&encry",
-      "sent_at": "2027-01-01T17:38:31.625051+00:00"
+      "hash": "a9d58e6f9c5b",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.219:19999",
+      "sent_at": "2027-01-01T23:53:46.614553+00:00"
     },
     {
       "protocol": "ss",
-      "host": "142.202.49.107",
+      "host": "45.89.173.234",
+      "port": 19999,
+      "destination": "V2RayStationX",
+      "hash": "ffb8a59edd4e",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.89.173.234:19999",
+      "sent_at": "2027-01-01T23:53:46.614529+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.122",
       "port": 19999,
       "destination": "V2RayDailyX",
-      "hash": "16b117af32b8",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@142.202.49.107:19999",
-      "sent_at": "2027-01-01T17:38:28.330395+00:00"
+      "hash": "ebde89c22d2d",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.122:19999",
+      "sent_at": "2027-01-01T23:53:43.365131+00:00"
     },
     {
-      "protocol": "ss",
-      "host": "54.171.74.179",
+      "protocol": "vless",
+      "host": "cache.loyalsmile.net",
+      "port": 2053,
+      "destination": "V2RayDailyX",
+      "hash": "3e5afc6b3fc5",
+      "preview": "vless://cb5a2b85-eef0-4c67-937f-cf2ed7960720@cache.loyalsmile.net:2053?path=%2Fcache&security=tls&encryption=none&insecure=0&host=cache.loyalsmile.net&fp=chrome&type=ws&allowInsecu",
+      "sent_at": "2027-01-01T23:53:43.365127+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "154.44.15.208",
       "port": 443,
       "destination": "V2RayDailyX",
-      "hash": "2f26b1140ce4",
-      "preview": "ss://2022-blake3-chacha20-poly1305:WMSC2Nq0GUL1TuMM%2B548SQOxkX3l%2F2fvTSdihjaemJA%3D@54.171.74.179:443",
-      "sent_at": "2027-01-01T17:38:28.330392+00:00"
+      "hash": "e703276f576b",
+      "preview": "vless://db78b498-f9c7-4190-a895-21a3197723b4@154.44.15.208:443?security=reality&encryption=none&pbk=Zy4W-dPKKCHqmJaeUle4eS6WaZnomDmBG7oWM7HvQhw&headerType=none&fp=chrome&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:43.365122+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "fi.ultimatesvc.net",
+      "port": 2083,
+      "destination": "V2RayDailyX",
+      "hash": "b01dd82b3a9e",
+      "preview": "vless://d94fec81-4f2c-409f-99a2-e06f5f54a10a@fi.ultimatesvc.net:2083?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.aNZjFw01gMWHMkUljE71a2vnwjASpvMa0iBB19gCrTg&ins",
+      "sent_at": "2027-01-01T23:53:43.365117+00:00"
     },
     {
       "protocol": "ss",
-      "host": "216.106.178.242",
+      "host": "20.164.204.142",
+      "port": 443,
+      "destination": "V2RayDailyX",
+      "hash": "0278dbd00c78",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5Z1BoZ3hualpXWlBCNnR5@20.164.204.142:443",
+      "sent_at": "2027-01-01T23:53:43.365112+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.83",
       "port": 19999,
       "destination": "V2RayDailyX",
-      "hash": "ac0bfa5d630c",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.242:19999",
-      "sent_at": "2027-01-01T17:38:28.330389+00:00"
+      "hash": "22bf7106862c",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.83:19999",
+      "sent_at": "2027-01-01T23:53:43.365075+00:00"
     },
     {
       "protocol": "ss",
-      "host": "216.106.182.239",
+      "host": "169.197.142.84",
       "port": 19999,
       "destination": "V2RayDailyX",
-      "hash": "d4e2ec43ae23",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.182.239:19999",
-      "sent_at": "2027-01-01T17:38:28.330385+00:00"
+      "hash": "b7c76d120a20",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.84:19999",
+      "sent_at": "2027-01-01T23:53:43.365070+00:00"
     },
     {
       "protocol": "vless",
-      "host": "16.60.2.144",
-      "port": 22222,
-      "destination": "V2RayDailyX",
-      "hash": "4660ea3147be",
-      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@16.60.2.144:22222?encryption=none&security=none&type=tcp#(S101)%F0%9F%87%AC%F0%9F%87%A7",
-      "sent_at": "2027-01-01T17:38:28.330382+00:00"
-    },
-    {
-      "protocol": "vmess",
-      "host": "ca.vpn.guardxvpn.com",
-      "port": 22000,
-      "destination": "V2RayDailyX",
-      "hash": "5a69a659e784",
-      "preview": "vmess://eyJ2IjoiMiIsInBzIjoiIiwiYWRkIjoiY2EudnBuLmd1YXJkeHZwbi5jb20iLCJwb3J0IjoyMjAwMCwiaWQiOiJjMTc0MjU0Ny1iNDc5LTRhZjItYjAzNy1hZjc3NTY3MzRjYTMiLCJhaWQiOjAsInNjeSI6ImF1dG8iLCJuZXQi",
-      "sent_at": "2027-01-01T17:38:28.330379+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "qhtolptr.floxto.ir",
-      "port": 1188,
-      "destination": "V2RayDailyX",
-      "hash": "e86b5371febf",
-      "preview": "vless://c1ff5535-c417-4f8d-8baa-838a8a0d2e0e@qhtolptr.floxto.ir:1188?security=reality&encryption=none&pbk=1zjO77z1fIexfoQxk9WEdpQmbfJ-BnrYl9aDjlBKu0o&host=www.yahoo.com&headerType=",
-      "sent_at": "2027-01-01T17:38:28.330375+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "146.75.117.242",
+      "host": "adheres-scruple.quick-cdn.net",
       "port": 443,
       "destination": "V2RayDailyX",
-      "hash": "4ae9bd77a91f",
-      "preview": "vless://c9c52e8d-1866-4dee-8f54-fa8c625c3ac1@146.75.117.242:443?path=%2Fws&security=tls&encryption=none&insecure=0&host=barbered-mattocks.video-streams.org&fp=firefox&type=ws&allow",
-      "sent_at": "2027-01-01T17:38:28.330372+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "xray2-direct-mci1-fs-ce.freesocks.work",
-      "port": 443,
-      "destination": "V2RayDailyX",
-      "hash": "66eb1e635a27",
-      "preview": "vless://b58525f3-343d-4c9e-81ef-041f45f2850c@xray2-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=",
-      "sent_at": "2027-01-01T17:38:28.330368+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "a7.memqexa.ir",
-      "port": 2087,
-      "destination": "V2RayDailyX",
-      "hash": "61c92d001b5b",
-      "preview": "vless://f5616c20-1239-44f2-548d-11c2626f73e5@a7.memqexa.ir:2087?mode=auto&pcs=53cc1fbfe99f0f407a9f7438bc1194f1eb6f1118d944e8c896754344f75b9a09&path=%2FBetForward&security=tls&encry",
-      "sent_at": "2027-01-01T17:38:28.330340+00:00"
+      "hash": "bb61d6f378ec",
+      "preview": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@adheres-scruple.quick-cdn.net:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=adheres-scruple.quick-cdn.net",
+      "sent_at": "2027-01-01T23:53:43.365065+00:00"
     },
     {
       "protocol": "ss",
-      "host": "142.202.49.107",
+      "host": "216.106.178.219",
+      "port": 19999,
+      "destination": "V2RayDailyX",
+      "hash": "a9d58e6f9c5b",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.219:19999",
+      "sent_at": "2027-01-01T23:53:43.365059+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "45.89.173.234",
+      "port": 19999,
+      "destination": "V2RayDailyX",
+      "hash": "ffb8a59edd4e",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.89.173.234:19999",
+      "sent_at": "2027-01-01T23:53:43.365035+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.122",
       "port": 19999,
       "destination": "TunnelFlow",
-      "hash": "16b117af32b8",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@142.202.49.107:19999",
-      "sent_at": "2027-01-01T17:38:25.002184+00:00"
+      "hash": "ebde89c22d2d",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.122:19999",
+      "sent_at": "2027-01-01T23:53:40.146538+00:00"
     },
     {
-      "protocol": "ss",
-      "host": "54.171.74.179",
+      "protocol": "vless",
+      "host": "cache.loyalsmile.net",
+      "port": 2053,
+      "destination": "TunnelFlow",
+      "hash": "3e5afc6b3fc5",
+      "preview": "vless://cb5a2b85-eef0-4c67-937f-cf2ed7960720@cache.loyalsmile.net:2053?path=%2Fcache&security=tls&encryption=none&insecure=0&host=cache.loyalsmile.net&fp=chrome&type=ws&allowInsecu",
+      "sent_at": "2027-01-01T23:53:40.146534+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "154.44.15.208",
       "port": 443,
       "destination": "TunnelFlow",
-      "hash": "2f26b1140ce4",
-      "preview": "ss://2022-blake3-chacha20-poly1305:WMSC2Nq0GUL1TuMM%2B548SQOxkX3l%2F2fvTSdihjaemJA%3D@54.171.74.179:443",
-      "sent_at": "2027-01-01T17:38:25.002182+00:00"
+      "hash": "e703276f576b",
+      "preview": "vless://db78b498-f9c7-4190-a895-21a3197723b4@154.44.15.208:443?security=reality&encryption=none&pbk=Zy4W-dPKKCHqmJaeUle4eS6WaZnomDmBG7oWM7HvQhw&headerType=none&fp=chrome&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:40.146529+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "fi.ultimatesvc.net",
+      "port": 2083,
+      "destination": "TunnelFlow",
+      "hash": "b01dd82b3a9e",
+      "preview": "vless://d94fec81-4f2c-409f-99a2-e06f5f54a10a@fi.ultimatesvc.net:2083?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.aNZjFw01gMWHMkUljE71a2vnwjASpvMa0iBB19gCrTg&ins",
+      "sent_at": "2027-01-01T23:53:40.146524+00:00"
     },
     {
       "protocol": "ss",
-      "host": "216.106.178.242",
+      "host": "20.164.204.142",
+      "port": 443,
+      "destination": "TunnelFlow",
+      "hash": "0278dbd00c78",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5Z1BoZ3hualpXWlBCNnR5@20.164.204.142:443",
+      "sent_at": "2027-01-01T23:53:40.146520+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "169.197.142.83",
       "port": 19999,
       "destination": "TunnelFlow",
-      "hash": "ac0bfa5d630c",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.242:19999",
-      "sent_at": "2027-01-01T17:38:25.002179+00:00"
+      "hash": "22bf7106862c",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.83:19999",
+      "sent_at": "2027-01-01T23:53:40.146515+00:00"
     },
     {
       "protocol": "ss",
-      "host": "216.106.182.239",
+      "host": "169.197.142.84",
       "port": 19999,
       "destination": "TunnelFlow",
-      "hash": "d4e2ec43ae23",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.182.239:19999",
-      "sent_at": "2027-01-01T17:38:25.002176+00:00"
+      "hash": "b7c76d120a20",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@169.197.142.84:19999",
+      "sent_at": "2027-01-01T23:53:40.146511+00:00"
     },
     {
       "protocol": "vless",
-      "host": "16.60.2.144",
-      "port": 22222,
-      "destination": "TunnelFlow",
-      "hash": "4660ea3147be",
-      "preview": "vless://e4514801-0d5a-42ba-869f-39bd605aef9e@16.60.2.144:22222?encryption=none&security=none&type=tcp#(S101)%F0%9F%87%AC%F0%9F%87%A7",
-      "sent_at": "2027-01-01T17:38:25.002173+00:00"
-    },
-    {
-      "protocol": "vmess",
-      "host": "ca.vpn.guardxvpn.com",
-      "port": 22000,
-      "destination": "TunnelFlow",
-      "hash": "5a69a659e784",
-      "preview": "vmess://eyJ2IjoiMiIsInBzIjoiIiwiYWRkIjoiY2EudnBuLmd1YXJkeHZwbi5jb20iLCJwb3J0IjoyMjAwMCwiaWQiOiJjMTc0MjU0Ny1iNDc5LTRhZjItYjAzNy1hZjc3NTY3MzRjYTMiLCJhaWQiOjAsInNjeSI6ImF1dG8iLCJuZXQi",
-      "sent_at": "2027-01-01T17:38:25.002170+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "qhtolptr.floxto.ir",
-      "port": 1188,
-      "destination": "TunnelFlow",
-      "hash": "e86b5371febf",
-      "preview": "vless://c1ff5535-c417-4f8d-8baa-838a8a0d2e0e@qhtolptr.floxto.ir:1188?security=reality&encryption=none&pbk=1zjO77z1fIexfoQxk9WEdpQmbfJ-BnrYl9aDjlBKu0o&host=www.yahoo.com&headerType=",
-      "sent_at": "2027-01-01T17:38:25.002166+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "146.75.117.242",
+      "host": "adheres-scruple.quick-cdn.net",
       "port": 443,
       "destination": "TunnelFlow",
-      "hash": "4ae9bd77a91f",
-      "preview": "vless://c9c52e8d-1866-4dee-8f54-fa8c625c3ac1@146.75.117.242:443?path=%2Fws&security=tls&encryption=none&insecure=0&host=barbered-mattocks.video-streams.org&fp=firefox&type=ws&allow",
-      "sent_at": "2027-01-01T17:38:25.002163+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "xray2-direct-mci1-fs-ce.freesocks.work",
-      "port": 443,
-      "destination": "TunnelFlow",
-      "hash": "66eb1e635a27",
-      "preview": "vless://b58525f3-343d-4c9e-81ef-041f45f2850c@xray2-direct-mci1-fs-ce.freesocks.work:443?security=reality&encryption=none&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI&headerType=",
-      "sent_at": "2027-01-01T17:38:25.002159+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "a7.memqexa.ir",
-      "port": 2087,
-      "destination": "TunnelFlow",
-      "hash": "61c92d001b5b",
-      "preview": "vless://f5616c20-1239-44f2-548d-11c2626f73e5@a7.memqexa.ir:2087?mode=auto&pcs=53cc1fbfe99f0f407a9f7438bc1194f1eb6f1118d944e8c896754344f75b9a09&path=%2FBetForward&security=tls&encry",
-      "sent_at": "2027-01-01T17:38:25.002131+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "id3qqu.salamatradio.net",
-      "port": 443,
-      "destination": "IRAN NET VPN",
-      "hash": "cd4ece85a8cf",
-      "preview": "vless://8862b937-a1ef-42b2-9314-d8243706d0d0@id3qqu.salamatradio.net:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=addons.mozilla.org&fp=chrome&pbk=TJRqra",
-      "sent_at": "2027-01-01T17:38:21.765313+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "de-ds-001.superfast-vpn.com",
-      "port": 443,
-      "destination": "IRAN NET VPN",
-      "hash": "53804345a222",
-      "preview": "vless://a5a17446-b00f-47e1-8fd3-5404eac4d408@de-ds-001.superfast-vpn.com:443?encryption=none&flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=chrome&sni=www.googl",
-      "sent_at": "2027-01-01T17:38:21.765311+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "77.237.90.222",
-      "port": 443,
-      "destination": "IRAN NET VPN",
-      "hash": "6d508a6c93b7",
-      "preview": "vless://7d021787-5f6d-4647-8aac-ed52a53376fd@77.237.90.222:443?encryption=none&fp=chrome&pbk=jn0dmEB6aMadotsZd3mbSWISm24kcNDAPXxj9j57nyA&security=reality&sid=0fe98ec6beff&sni=www.g",
-      "sent_at": "2027-01-01T17:38:21.765309+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "jn.ultimatechat.shop",
-      "port": 26510,
-      "destination": "IRAN NET VPN",
-      "hash": "3c0b0d59e878",
-      "preview": "vless://e39962ce-1a7e-452b-9f4e-9c808d61bea8@jn.ultimatechat.shop:26510?security=tls&alpn=http%2F1.1&encryption=none&insecure=0&headerType=&fp=firefox&type=tcp&allowInsecure=0&flow",
-      "sent_at": "2027-01-01T17:38:21.765306+00:00"
-    },
-    {
-      "protocol": "vless",
-      "host": "jn.ultimatechat.shop",
-      "port": 26448,
-      "destination": "IRAN NET VPN",
-      "hash": "799d6ac95da7",
-      "preview": "vless://e39962ce-1a7e-452b-9f4e-9c808d61bea8@jn.ultimatechat.shop:26448?security=tls&alpn=http%2F1.1&encryption=none&insecure=0&headerType=&fp=firefox&type=tcp&allowInsecure=0&flow",
-      "sent_at": "2027-01-01T17:38:21.765303+00:00"
+      "hash": "bb61d6f378ec",
+      "preview": "vless://90e2a611-00c9-48b5-b101-7e0fc7a77438@adheres-scruple.quick-cdn.net:443?path=%2Fws&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=adheres-scruple.quick-cdn.net",
+      "sent_at": "2027-01-01T23:53:40.146505+00:00"
     },
     {
       "protocol": "ss",
-      "host": "54.171.74.179",
-      "port": 443,
-      "destination": "IRAN NET VPN",
-      "hash": "328b2f5dc4f7",
-      "preview": "ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6V01TQzJOcTBHVUwxVHVNTSs1NDhTUU94a1gzbC8yZnZUU2RpaGphZW1KQT0@54.171.74.179:443",
-      "sent_at": "2027-01-01T17:38:21.765300+00:00"
-    },
-    {
-      "protocol": "ss",
-      "host": "46.105.222.156",
+      "host": "216.106.178.219",
       "port": 19999,
+      "destination": "TunnelFlow",
+      "hash": "a9d58e6f9c5b",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.219:19999",
+      "sent_at": "2027-01-01T23:53:40.146499+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "45.89.173.234",
+      "port": 19999,
+      "destination": "TunnelFlow",
+      "hash": "ffb8a59edd4e",
+      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.89.173.234:19999",
+      "sent_at": "2027-01-01T23:53:40.146474+00:00"
+    },
+    {
+      "protocol": "ss",
+      "host": "leviko-nl5543.shopingggg.ir",
+      "port": 8080,
       "destination": "IRAN NET VPN",
-      "hash": "edf85ae4cba3",
-      "preview": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@46.105.222.156:19999?type=tcp",
-      "sent_at": "2027-01-01T17:38:21.765297+00:00"
+      "hash": "93848077ea97",
+      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpRQ1hEeHVEbFRUTUQ3anRnSFVqSW9q@leviko-nl5543.shopingggg.ir:8080#[%F0%9F%87%B3%F0%9F%87%B1]",
+      "sent_at": "2027-01-01T23:53:36.927973+00:00"
     },
     {
       "protocol": "vless",
-      "host": "de-6-tun.hachamanash.com",
-      "port": 5000,
+      "host": "37.49.225.94",
+      "port": 443,
       "destination": "IRAN NET VPN",
-      "hash": "bf901500f1c5",
-      "preview": "vless://faf2f198-c197-4832-8a5d-562bcceec69a@de-6-tun.hachamanash.com:5000?security=reality&encryption=none&pbk=FhMWFvLreYsLAVipnrvcbHBoYpNC0E9-Jt-ThM6f0Hk&headerType=none&fp=safar",
-      "sent_at": "2027-01-01T17:38:21.765295+00:00"
+      "hash": "8b7ca049f4a1",
+      "preview": "vless://06285b43-b428-4512-9e49-715154406d4a@37.49.225.94:443?security=reality&encryption=none&pbk=uFBRHtAheJie6q5FT2yUwIPslSOBwoZb9uZzsolSKTE&headerType=none&fp=firefox&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:36.927968+00:00"
     },
     {
-      "protocol": "ss",
-      "host": "zone.elisa.network",
-      "port": 23385,
+      "protocol": "vless",
+      "host": "104.224.47.223",
+      "port": 443,
       "destination": "IRAN NET VPN",
-      "hash": "594da3999ff8",
-      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplZjNhY2JiM2Q0ZDcyYmI2MmI2NTYxODE4NmJiZjUzMQ@zone.elisa.network:23385?security=none&type=tcp",
-      "sent_at": "2027-01-01T17:38:21.765292+00:00"
+      "hash": "e102ba6833b0",
+      "preview": "vless://67289a8d-0af5-40cb-84ba-8574bf65650e@104.224.47.223:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&",
+      "sent_at": "2027-01-01T23:53:36.927964+00:00"
     },
     {
-      "protocol": "ss",
-      "host": "zone.elisa.network",
-      "port": 2084,
+      "protocol": "vless",
+      "host": "2.27.243.120",
+      "port": 443,
       "destination": "IRAN NET VPN",
-      "hash": "e88996734055",
-      "preview": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplZjNhY2JiM2Q0ZDcyYmI2MmI2NTYxODE4NmJiZjUzMQ@zone.elisa.network:2084?security=none&type=tcp",
-      "sent_at": "2027-01-01T17:38:21.765290+00:00"
+      "hash": "5e20d8cd65df",
+      "preview": "vless://05b8bddf-ff28-4504-b12a-33df21f52319@2.27.243.120:443?path=%2F&security=tls&encryption=none&insecure=0&fp=chrome&type=httpupgrade&allowInsecure=0&sni=germanyhetz.onlineblog",
+      "sent_at": "2027-01-01T23:53:36.927959+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "104.164.94.193",
+      "port": 443,
+      "destination": "IRAN NET VPN",
+      "hash": "d490979b3a2c",
+      "preview": "vless://b62e3646-b84d-443c-9c94-718b646502e0@104.164.94.193:443?security=reality&encryption=none&pbk=zfsjt2A8ur0qHWIuCG7F9W4wZN3VTuL6fkTljC-9R0s&headerType=none&fp=random&type=tcp&",
+      "sent_at": "2027-01-01T23:53:36.927933+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "dl6.cacatoo.ir",
+      "port": 443,
+      "destination": "IRAN NET VPN",
+      "hash": "fe059237ac5f",
+      "preview": "vless://f911cfc2-32e6-4f34-87b6-31e3d4165d42@dl6.cacatoo.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=dl6.cacatoo.ir",
+      "sent_at": "2027-01-01T23:53:36.927929+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "188.164.156.216",
+      "port": 8447,
+      "destination": "IRAN NET VPN",
+      "hash": "567177275c1f",
+      "preview": "vless://fd2d497a-8aa5-4786-a0ef-5ac778d249f3@188.164.156.216:8447?security=reality&encryption=none&pbk=H3aBR-zxGnfYG1Ikf85t5CXXluYXCGYXxUA10P1Bmiw&headerType=none&fp=firefox&type=t",
+      "sent_at": "2027-01-01T23:53:36.927924+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "95.85.251.241",
+      "port": 443,
+      "destination": "IRAN NET VPN",
+      "hash": "bf2c5e322c18",
+      "preview": "vless://8e45bf00-1479-42fc-93b4-2afea7940557@95.85.251.241:443?security=tls&alpn=h2&encryption=mlkem768x25519plus.native.0rtt.5aFMniGkPGUo2jclhSpL1uI5_MaiQumT1JZkn0BcggTMXYFhtCpzeT",
+      "sent_at": "2027-01-01T23:53:36.927917+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "178.251.204.22",
+      "port": 8443,
+      "destination": "IRAN NET VPN",
+      "hash": "3b3dde5eb6f8",
+      "preview": "vless://d685033d-1bc9-443a-ba10-e4b1ce9c3bd0@178.251.204.22:8443?security=reality&encryption=none&pbk=qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4&headerType=none&fp=chrome&spx=%2F1",
+      "sent_at": "2027-01-01T23:53:36.927893+00:00"
+    },
+    {
+      "protocol": "vless",
+      "host": "37.49.225.94",
+      "port": 443,
+      "destination": "pele_game",
+      "hash": "8b7ca049f4a1",
+      "preview": "vless://06285b43-b428-4512-9e49-715154406d4a@37.49.225.94:443?security=reality&encryption=none&pbk=uFBRHtAheJie6q5FT2yUwIPslSOBwoZb9uZzsolSKTE&headerType=none&fp=firefox&type=tcp&f",
+      "sent_at": "2027-01-01T23:53:33.667623+00:00"
     }
   ]
 }
